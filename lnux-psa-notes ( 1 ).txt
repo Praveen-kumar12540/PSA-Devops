@@ -1,0 +1,1621 @@
+_________________________
+Pankaj Sir Academy
+BTM 2nd Stage   
+Contact: 9632629033
+Linux Notes
+_________________________
+
+#####################################################
+Why Should a developer or devops engineer learn linux
+#####################################################
+-> Linux is the backbone of modern IT infrastructure, and learning it provides a competitive edge for developers and DevOps engineers.
+-> Most Servers Run on Linux
+-> Popular DevOps tools like Docker, Kubernetes, Ansible, Terraform, and Jenkins run seamlessly on Linux.
+-> Major cloud providers (AWS, Azure, GCP) extensively use Linux-based VMs and services
+-> Linux Servers are highly Secured
+-> Performance 
+
+############################
+Linux Operating System (OS)
+############################
+
+-> Linux is a community-driven OS, not owned by any single company.
+
+-> Linux is free and open-source, allowing customization and flexibility.
+
+-> Linux is highly secure, eliminating the need for antivirus software.
+
+-> Linux is primarily CLI-based (Command Line Interface), offering powerful control over the system.
+
+-> Linux is widely used in businesses for efficient server management and enterprise solutions.
+
+############################
+Linux History
+############################
+
+-> Linux OS was developed by Linus Torvalds.
+
+-> Linus Torvalds identified several limitations and challenges in the Unix OS.
+
+-> He discovered an OS that aligned with his vision, known as Minix OS.
+
+-> Using Minix OS as a reference, he modified its code and introduced a new operating system—Linux OS.
+
+-> The name Linux comes from: (Li)nus + Mi(nux) = Linux.
+
+#############################
+Linux Distributions
+#############################
+
+​Linus Torvalds made the Linux OS source code freely available to the public. Various companies and communities have since modified this source code to meet their specific requirements, releasing their own versions known as Linux distributions or flavors. As of now, there are over 600 active Linux distributions in the market. ​
+TrueList
+
+Examples include:
+
+a. Amazon Linux​
+b. Ubuntu​
+c. Red Hat​
+d. Debian​
+e. Kali​
+f. Fedora​
+
+Each of these distributions offers unique features and caters to different user needs, contributing to the rich diversity of the Linux ecosystem.
+
+###############################
+How to setup Linux Machine ?
+###############################
+
+Approach 1: Install Linux OS Directly on Your System
+1. Download a Linux distribution (e.g., Ubuntu, Fedora, Debian).
+2. Create a bootable USB drive and install it as the primary OS.
+
+Approach 2: Use VirtualBox to Run Linux as a Virtual Machine
+1. Install Oracle VirtualBox or VMware Workstation on your system.
+2. Create a new virtual machine and install Linux as a guest OS.
+
+Approach 3: Deploy a Free Linux VM on AWS Cloud
+1. Sign up for an AWS Free Tier account.
+Note: Youtube Video to create free AWS Account: https://youtu.be/KBb3-w6hyp0?si=Q3JGWwRKT4rLfeQI
+2. Launch an EC2 instance with a Linux-based AMI (Amazon Machine Image).
+3. Enjoy 750 free hours per month for up to 1 year under the free tier.
+
+
+#######################
+Linux Commands Mastery
+########################
+
+whoami → Displays the currently logged-in username.
+
+pwd → Shows the present working directory.
+
+date → Prints today’s date and time.
+
+cal → Displays the calendar for the current month.
+
+cal 2025 → Shows the calendar for the entire year 2025.
+
+clear → Clears the terminal screen.
+
+mkdir : Create a new directory (folder)  
+        mkdir s3  
+        mkdir dev  
+        mkdir qa  
+
+rmdir : Remove an empty directory, it cannot delete directories that contain files or subdirectories.  
+        rmdir qa  
+
+rm -rf <dir> : Delete a non-empty directory and its contents, The command rm -rf 
+ is used in Linux to forcefully and recursively delete a directory and all its contents.
+  like, devops/
+        ├── file1.txt
+        ├── file2.txt
+        └── scripts/
+         ├── script1.sh
+         └── script2.sh 
+ 
+        rm -rf dev  
+
+ls : desplay List of files and directories in the current working directory  
+
+ls -l : Display files in a detailed (long) format, sorted alphabetically  
+
+ls -lr : Show files in reverse alphabetical order  
+
+ls -lt : List files with the newest files at the top (newest to oldest) 
+
+ls -ltr : Show files with the oldest files at the top (oldest to newest) 
+
+ls -la : Display all files, including hidden ones   
+
+touch : Create empty files  
+        touch t1.txt  
+        touch t2.txt t3.txt  
+
+cd : it is used to change the current working directory. 
+Purpose: Change the current directory to the specified directory (dir-name).
+
+Example:
+If you have a directory named Documents, you can navigate into it by running:
+cd Documents
+
+        cd dir-name  
+
+Summary of cd Commands
+Command	Purpose
+cd dir-name	Change to the specified directory.
+cd ..	Move up one level to the parent directory.
+cd	Return to the home directory.
+cd -	Return to the previous directory.
+cd /	Change to the root directory.(Rarely used for daily tasks.)
+cd ~	return to the home directory.
+cd relative/path   Change to a directory using a relative path.(If you're in /home/user and want to navigate to /home/user/Documents/Projects, you can use: cd Documents/Projects)
+cd /absolute/path  Change to a directory using an absolute path.(To navigate to /var/log/apache2, use: cd /var/log/apache2)
+        note:(cd = cd ~: Both do the same thing—navigate to your home directory.
+              cd: Fastest way to return home.
+              cd ~: More explicit (useful in scripts for clarity).
+
+rm : Delete a file or directory  
+        rm t1.txt  
+        rm -rf <dir-name>  
+
+mv : Rename or move a file/directory  
+        mv existing-name new-name  
+        mv current-location new-location
+
+      Moving and Renaming Simultaneously
+         mv current-location /path/to/destination/new-name
+         mv file.txt /path/to/destination/newfile.txt
+         mv myfolder /path/to/destination/newfolder
+
+      Moving Multiple Files or Directories
+         mv file1 file2 file3 /path/to/destination/
+         mv file1.txt file2.txt file3.txt /home/user/Documents/
+
+     Overwriting Files or Directories
+      -If a file or directory with the same name already exists in the destination, mv will overwrite it.
+      -Use the -i (interactive) option to prompt before overwriting:
+        mv -i file.txt /path/to/destination/
+
+     Using Wildcards
+      -You can use wildcards to move or rename multiple files/directories matching a pattern.
+        mv *.txt /path/to/destination/
+     Example:
+     -Move all .txt files to a directory
+      mv *.txt praveen/ (praveen is a folder name)
+      
+cat : Create a new file, append data, and display file content  
+
+        # Create a new file and add data  
+        cat > t1.txt  
+        -Purpose: Creates a new file (t1.txt) and allows you to input data directly from the terminal.
+
+          How It Works:
+        -After running the command, the terminal waits for you to type the content.
+        -Press Ctrl + D to save and exit.
+          example:
+          cat > t1.txt
+          Hello, this is line 1.
+          This is line 2.
+          Ctrl + D
+
+        # Append data to an existing file  
+        cat >> t1.txt  
+         -Purpose: Adds new content to the end of an existing file (t1.txt) without overwriting the existing content.
+     
+           How It Works:
+         -After running the command, the terminal waits for you to type the content.
+         -Press Ctrl + D to save and exit.
+           example:
+           cat >> t1.txt
+           This is a new line appended to the file.
+           Ctrl + D
+        
+         If t1.txt originally contained:
+         Hello, this is line 1.
+         This is line 2.
+
+         After appending, it will contain:
+         Hello, this is line 1.
+         This is line 2.
+         This is a new line appended to the file.
+
+        # Display file content  
+        cat t1.txt  
+
+        # Display file content with line numbers  
+        cat -n t1.txt  
+
+note: #Concatenate Multiple Files or merge multiple files, use the cat command 
+      -You can use cat to combine the contents of multiple files and display them in the terminal or save them to a new file.
+      -The > operator redirects the output of the cat command to a new file called t3.txt.
+      -If t3.txt already exists, it will be overwritten. If it doesn’t exist, it will be created. 
+  
+          Display concatenated content:
+          cat file1.txt file2.txt
+
+       **note: Save concatenated content to a new file or (To merge multiple files, use the cat command)
+          cat file1.txt file2.txt > file 3.txt
+
+        #Create a File with Multi-Line Content
+       -You can use cat with a (here document) to create a file with multi-line content
+       -Predefined block of text (here document).
+          cat > t1.txt << EOF
+          Line 1
+          Line 2
+          Line 3
+          EOF
+       -If you want to append the new content to the existing file instead of overwriting it, use the >> operator instead of >.
+          cat >> t1.txt << EOF
+          Line 1
+          Line 2
+          Line 3
+          EOF
+
+       -You don’t need to press Ctrl + D; the input ends automatically when EOF is typed.
+       -The << EOF syntax is used to define a block of text (called a here document) that ends when the delimiter (EOF in this case) is encountered.
+
+           Summary
+        -Both commands create a new file and add data to it.
+        -cat > t1.txt is better for manual input.
+        -cat > t1.txt << EOF is better for predefined multi-line input.
+
+tac : Display file content in reverse order (bottom to top)
+      -tac filename
+
+  
+cp : Copy file content from one file to another 
+        cp source-file destination-file 
+        cp t1.txt t2.txt  
+
+         Summary of cp Commands
+         Command	                                   Purpose
+         cp t1.txt t2.txt	                           Copy t1.txt to t2.txt.
+         cp t1.txt /path/to/destination/	           Copy t1.txt to a directory.
+         cp t1.txt /path/to/destination/t2.txt	           Copy and rename t1.txt.
+         cp t1.txt t2.txt t3.txt /path/to/destination/ 	   Copy multiple files to a directory.
+         cp -r myfolder /path/to/destination/	           Copy a directory and its contents.
+         cp -p t1.txt t2.txt	                           Copy and preserve file attributes.
+         cp -n t1.txt t2.txt	                           Copy without overwriting.
+         cp -i t1.txt t2.txt	                           Copy with interactive overwrite prompt.
+         cp /path/to/source/* /path/to/destination/	   Copy all files from a directory.
+         cp /path/to/source/.* /path/to/destination/	   Copy hidden files from a directory.
+         cp -v t1.txt t2.txt	                           Copy with verbose output.
+
+
+head : Display the first 10 lines of a file (default)  
+        head t1.txt  
+        head -n 20 t1.txt  # Show first 20 lines  
+        head -n 50 t1.txt  # Show first 50 lines  
+
+tail : Display the last 10 lines of a file (default)  
+        tail t1.txt  
+        tail -n 25 t1.txt  # Show last 25 lines  
+
+Note: The `tail` command is commonly used to monitor real-time log updates. 
+
+
+grep : Stands for "Global Regular Expression Print"  
+
+Note: The `grep` command is used to search for specific content within a file.  
+
+        # Display all lines containing the keyword "teen"  
+        grep 'teen' test.txt  
+
+        # Perform a case-insensitive search (This searches for the word hello in test.txt, ignoring case (e.g., hello, Hello, HELLO))  
+        grep -i 'hello' test.txt  
+
+        # Show matching lines along with their line numbers  
+        grep -n 'hello' test.txt  
+
+        # Display lines that do NOT contain the keyword "hello"(This displays all lines in test.txt that do not contain the word hello)
+            Invert Match (Exclude Lines)  
+        grep -v 'hello' test.txt  
+
+        # Search for "hello" in all files within the current directory  
+        grep 'hello' *  
+
+        # Combine `tail` with `grep` (Search for "hello" within the last 10 lines of a file)  
+        tail test.txt | grep 'hello'  
+
+        # Search Recursively in Directories  
+        -Use the -r option to search for a pattern in all files within a directory and its subdirectories. 
+        -This searches for the word hello in all files under /home/ec2-user/. 
+        grep -r 'pattern' /path/to/directory
+        grep -r 'hello' /home/ec2-user/rana
+
+
+##############################################################################
+wc : Word count command to count lines, words, and characters in a file  
+##############################################################################
+
+        # Display line, word, and character count  
+        wc test.txt 
+
+        # Count only the number of lines  
+        wc -l test.txt 
+
+        # Count only the number of words  
+        wc -w test.txt 
+
+        # Count only the number of bytes  
+        wc -c test.txt
+
+        #counts actual characters
+        wc -m test.txt
+
+#########################
+Text Editors in Linux
+#########################
+
+-> **vi (Visual Editor)** is the default text editor in Linux systems.  
+
+-> Using the `vi` command, we can create new files and edit existing ones.  
+
+-> The `vi` editor operates in **three modes**:  
+
+    1) **Command Mode** – Opens a file (default mode).  
+       Example: vi <filename>  
+
+       dd → Delete a line.
+       yy → Copy (yank) a line.
+       p → Paste.
+       /search_term → Search forward.(Like /sonal it will highlight sonal if sonal is written in this file)
+
+    2) **Insert Mode** – Enables text editing.  
+       - Press **'i'** on the keyboard to enter insert mode.  
+
+    3) **Escape Mode** – Exits insert mode.  
+       - Press **'Esc'** on the keyboard to return to command mode.  
+    ## **Save changes** → :w
+    ## **Save changes and exit** → `:wq`  
+    ## **Exit without saving changes** → `:q!`  
+
+**Note:** If the specified file exists, `vi` will open it. If not, `vi` will create a new file and open it.
+
+#############################  
+File Creation Commands  
+#############################  
+
+touch : Create an empty file  
+cat   : Create a file and add data  
+cp    : Copy content from one file to another (cp t1.txt t2.txt)  
+vi    : Create and open a file for editing (vi t3.txt) 
+
+###########################  
+Reading File Data  
+###########################  
+
+cat   : Display file content from top to bottom  
+tac   : Display file content from bottom to top  
+head  : Show the first 10 lines of a file  
+tail  : Show the last 10 lines of a file  
+vi    : Open a file for viewing or editing  
+
+###############
+SED Command  
+###############  
+
+=> **SED** stands for **Stream Editor**  
+
+=> **SED** is used for text processing (substituting, deleting, printing, inserting).  
+
+=> It allows modifications to a file **without opening it**.  
+
+=> **SED** is a powerful command in Linux.  
+
+# **Substituting Text**  
+- Replace the **first occurrence** of "linux" with "unix"  
+  sed 's/linux/unix/' data.txt  
+
+- Replace the **second occurrence** of "linux" with "unix"  
+  sed 's/linux/unix/2' data.txt  
+
+- Replace the **third occurrence** of "linux" with "unix"  
+  sed 's/linux/unix/3' data.txt  
+
+- Replace **all occurrences** of "linux" with "unix"  
+  sed 's/linux/unix/g' data.txt  
+
+- Substitute and **save changes** in the original file  
+  sed -i 's/linux/unix/g' data.txt  
+
+         Command	Action	                                Example
+         s/old/new/	Replace first occurrence per line	sed 's/linux/unix/' file.txt
+         s/old/new/2	Replace second occurrence per line	sed 's/linux/unix/2' file.txt
+         s/old/new/g	Replace all occurrences (global)	sed 's/linux/unix/g' file.txt
+         -i	        Save changes in-place (modify file)	sed -i 's/linux/unix/g' file.txt
+         s/old/new/gI	Case-insensitive replace	        sed 's/linux/unix/gI' file.txt
+
+# **Deleting Lines**  
+- Delete the **first line** of a file  
+  sed -i '1d' data.txt  
+
+- Delete the **fourth line** of a file  
+  sed -i '4d' data.txt  
+
+- Delete the **last line** of a file  
+  sed -i '$d' data.txt  
+
+- Delete data from **nth line to the last line**  
+  sed -i 'n,$d' data.txt  
+  *(Replace `n` with a line number)*  
+
+- Delete data from **5th line to 15th line**  
+  sed -i '5,15d' data.txt  
+   
+    Command	Action	                                  Example
+    Nd	        Delete Nth line	                          sed '5d' file.txt (deletes line 5)
+    $d	        Delete last line	                  sed '$d' file.txt
+    n,$d	Delete from line N to end                 sed '10,$d' file.txt
+    n,md	Delete lines N to M	                  sed '5,15d' file.txt
+    /pattern/d	Delete lines matching pattern	          sed '/error/d' file.txt
+
+# **Printing Specific Lines**  
+- Print data from **line number 10 to 20**  
+  sed -n '10,20p' data.txt  
+ 
+   Command	     Action	                    Example
+   -n 'Np'	     Print Nth line	            sed -n '5p' file.txt
+   -n 'N,Mp'	     Print lines N to M	            sed -n '10,20p' file.txt
+   -n '/pattern/p'   Print lines matching pattern   sed -n '/error/p' file.txt
+
+# **Inserting Text**  
+- Insert text at the **2nd line** (Insert Before Line N)
+  sed '2i\I love India' data.txt  
+
+- append text at the **last line** (Append After Line N) 
+  sed '$a\I am from PSAIT' data.txttf
+  
+  Symbol	Meaning	        Example	        Action
+  N	        Line number	2i\...	        Insert before line 2.
+  $	        Last line	$a\...	        Append after last line.
+  i	        Insert	        3i\Insert Me	Add text above line 3.
+  a	        Append	        1a\Append Me	Add text below line 1.
+
+  Key Notes
+  -Case Sensitivity: Use I flag for case-insensitive matches:
+   sed 's/linux/unix/gI' file.txt
+
+  -Delimiters: You can use any delimiter (not just /):
+   sed 's|old|new|g' file.txt
+
+  -Backup Files: Use -i.bak to create a backup before editing:
+   sed -i.bak 's/foo/bar/g' file.txt
+
+#################  
+User Management  
+#################  
+
+-> **Linux is a multi-user operating system.**  
+
+-> Multiple users can access a single Linux machine and perform multitasking simultaneously.  
+
+**Note:** In Amazon Linux virtual machines (VMs), the default user is **"ec2-user"**, which has **sudo** privileges.  
+
+-> A single Linux machine can have multiple user accounts.  
+
+-> When a user account is created, a home directory is automatically assigned.  
+
+        admin   => /home/admin  
+        mike    => /home/mike  
+        stallin => /home/stallin 
+
+# **Create a new user**  
+  sudo useradd <username>   (sudo full form = "SuperUser DO" or "Substitute User DO")
+
+# **Set or update a user's password**  
+  sudo passwd <username>  
+
+# **Display all created users**  
+  cat /etc/passwd  
+
+# **Switch to another user account**  
+  su <username>  
+     (**when u switch to another user it demand password suppose u don't give any password from initial when u created just put This command,
+      sudo passwd -d username =To allow the user to switch accounts without a password(-d deletes the password, allowing login without a password),  then after put this command,
+      su - username(Now, try switching users)
+
+
+# **Navigate to the current user's home directory**  
+  cd ~  
+
+# **Delete a user account**  
+  sudo userdel <username>  
+
+# **Delete a user along with their home directory**  
+  sudo userdel --remove <username>  
+
+# **Change a username**  
+  sudo usermod -l <new-username> <old-username>  
+
+# **Important system files related to users:**  
+
+    Key System Files
+    File	  Contents	                        View Command
+   -/etc/passwd	  User accounts (UID, shell, etc.)	cat /etc/passwd
+   -/etc/shadow	  Encrypted passwords	                sudo cat /etc/shadow
+   -/etc/group	  Group memberships	                cat /etc/group
+
+##################################  
+Managing User Groups in Linux  
+##################################  
+
+-> Groups allow administrators to assign permissions (read, write, execute) to multiple users at once instead of managing permissions for each user individually.
+Example: A development team can be assigned to a "developers" group with access to project files.
+
+-> Instead of modifying each user’s access manually, administrators can add or remove users from a group to grant or revoke access.
+
+Key Concepts:
+
+Primary Group: Each user has a default group (same as username) assigned when created.
+Secondary Groups: Users can be added to additional groups for extra permissions.
+Group Ownership: Files/directories inherit group permissions, allowing controlled access.
+_____________________
+Example Scenario:
+____________________
+Imagine a company with multiple departments:
+
+developers → Can access code repositories.
+designers → Can access design assets.
+finance → Can access financial reports.
+
+By assigning users to the right groups, the company can ensure that employees only access the files they need.
+
+
+-> When a new user is created in Linux, a **default user group** with the same name is also created.  
+
+# **Display all groups in Linux**  
+  cat /etc/group  
+
+# **Create a new group**  
+  sudo groupadd <group-name>  
+
+# **Add a user to a group**  
+  first adduser like 'sudo adduser username', then 
+  sudo usermod -aG <group-name> <username>  
+
+# **Remove a user from a group**  
+  sudo gpasswd -d <username> <group-name>  
+
+# **List all users in a specific group**  
+  getent group <group-name>  
+
+# **Check which groups a user belongs to**  
+  id <username>  
+
+# **Delete a group**  
+  sudo groupdel <group-name>  
+
+# **Rename a group**  
+  sudo groupmod -n <new-group-name> <old-group-name>  
+
+# **Modify a Group’s GID**
+sudo groupmod -g 1005 developers  # Changes group ID  
+
+
+####################################################################################################################
+Enabling Password-Based Authentication in Linux:
+####################################################################################################################
+
+To enable password-based authentication in a Linux system, we need to modify two important configuration files:
+
+1. sudoers
+2. sshd_config
+
+What is the sudoers file in Linux?
+The sudoers file is a critical configuration file that controls which users can run commands as a superuser (root).
+
+$ sudo cat /etc/sudoers
+Warning: Editing the sudoers file incorrectly can break the system. Always use the visudo command to edit it safely.
+
+step-1 = $ sudo visudo 
+
+Add the following line at the end of the file:
+<username> ALL=(ALL:ALL) ALL
+Press CTRL + X, then Y, and hit Enter.
+
+step-2 = How to Enable Password-Based Authentication for Users?
+By default, password authentication is disabled in Linux virtual machines (VMs) for security reasons. To enable it:
+
+Open the sshd_config file:
+
+$ sudo vi /etc/ssh/sshd_config
+Modify the following line:
+Find this line:
+
+PasswordAuthentication no
+
+Change it to: 
+
+PasswordAuthentication yes
+Save and exit (ESC → :wq → Enter).
+
+step-3 = Restart the SSH service for changes to take effect:
+
+$ sudo systemctl restart sshd
+Now, you can connect to the Linux VM using a username and password:
+
+step-4 = Test login:
+$ ssh username@public-ip
+  (like ssh sonal@65.0.179.101)-sonal is user name and this is public ip address copy from aws
+####################################################################################################################
+File Permissions in Linux:
+
+File permissions will give restricted access to the users
+####################################################################################################################
+
+Types of Permissions - 
+Linux has three basic types of permissions:
+
+r → Read (View file contents)
+w → Write (Modify or delete file contents)
+x → Execute (Run as a program or script)
+
+Understanding File/Directory Permissions - 
+
+Permissions are represented using 9 characters, as shown below:
+rwxrwxrwx f1.txt
+
+Each section of the permission string corresponds to different user categories:
+1. First 3 characters → Owner/User permissions
+2. Middle 3 characters → Group permissions
+3. Last 3 characters → Others (everyone else) permissions
+
+Examples:
+r--r-xr--  f2.txt
+User (Owner): Read (r--)
+Group: Read + Execute (r-x)
+Others: Read (r--)
+
+r-xrw--w-  f3.txt
+User (Owner): Read + Execute (r-x)
+Group: Read + Write (rw-)
+Others: Write (--w)
+
+-Changing File/Directory Permissions Using 'chmod'
+-The 'chmod' command allows you to modify file permissions:
+
++ → Add permission
+- → Remove permission
+
+Examples:
+
+# Give execute permission to the user
+chmod u+x f1.txt
+
+# Give write permission to the group
+chmod g+w f1.txt
+
+# Remove execute permission from others
+chmod o-x f1.txt
+
+# Remove all permissions from others
+chmod o-rwx f1.txt
+
+# Grant all permissions to the group
+chmod g+rwx f1.txt
+
+File Permissions in Numeric Format
+Permissions can also be represented using numbers (0–7), where:
+
+Number	Permissions
+0	No permissions
+1	Execute only
+2	Write only
+3	Write + Execute
+4	Read only
+5	Read + Execute
+6	Read + Write
+7	Read + Write + Execute
+Examples:
+
+# Give execute permission to all (ugo+x)
+chmod 111 f1.txt
+
+# Give write permission to all (ugo+w)
+chmod 222 f1.txt
+
+# User: rwx, Group: rw, Others: rx
+chmod 765 f1.txt
+
+# User: r, Group: rx, Others: rw
+chmod 456 f1.txt
+
+# Give full permissions to everyone
+chmod 777 f1.txt
+
+# Remove all permissions from User & Group, but allow Others full access
+chmod 007 f1.txt
+
+   Key Commands:              
+   Command	Purpose
+   ls -l	View permissions
+   chown user:group	Change owner/group
+   chmod	Change permissions
+   umask	Set default permissions for new files
+
+
+   Symbol	Meaning	              Example Command	        Effect
+   u	        Owner (User)	      chmod u+x script.sh	Only the owner can execute the script.
+   g	        Group	              chmod g=rw data.txt	Group members can read/write (no execute).
+   o	        Others	              chmod o-wx secret.txt	Others cannot write or execute.
+   a	        All	              chmod a+r public.txt	Everyone can read the file.
+
+Summary
+Permissions (r, w, x) define access control for files and directories.
+They apply to three user categories: Owner, Group, Others.
+Use chmod to modify permissions either in symbolic (u+x, g-w, etc.) or numeric (755, 644, etc.) format.
+Numeric permissions use a combination of values (0–7) to set access levels efficiently.
+
+#############################################################################################
+'chown'  Command in Linux:
+-The chown command is used to change the ownership of files and directories in Linux. It allows modifying both the owner and the group associated with a file or directory.
+#############################################################################################
+
+1️. Basic Syntax
+
+sudo chown [new-owner] [file/directory]     (owner means users)
+or
+sudo chown [new-owner]:[new-group] [file/directory]
+  -Requires sudo for system files or if you’re not the current owner.
+  -Use : or . to separate owner and group (e.g., user:group).
+
+2️. Changing File/Directory Ownership
+A. Change the Owner of a File
+sudo chown user1 file.txt
+✅ Effect: file.txt will now belong to user1.
+
+B. Change Only the Group
+sudo chown :group1 file.txt
+✅ Effect: file.txt is now group1, but the owner remains unchanged.
+
+3. Change Both Owner and Group
+sudo chown user1:group1 file.txt
+✅ Effect: file.txt now belongs to user1 and group1.
+
+####################################################################################################
+Finding Files in Linux
+
+-In Linux, the find command is used to search for files and directories based on different criteria such as name, type, size, and modification time.
+#####################################################################################################
+
+1️. Basic Syntax
+
+find [directory] [options] [search-criteria] [action]
+[directory] → The location where you want to search (e.g., /home, /var, etc.).
+[options] → Filters such as file name, type, size, date, etc.
+[search criteria] → The specific property you are searching for. or What to match (e.g., "*.txt", -mtime 7).
+[action]: What to do with results (e.g., -print, -delete).
+
+2️. Common Use Cases
+
+1. Find a File by Name
+sudo find /home -name "f1.txt"
+✅ Effect: Searches for f1.txt inside the /home directory.
+
+2. Find Empty Files
+sudo find /home -type f -empty
+✅ Effect: Lists all empty files (-type f) inside /home.
+
+3. Find Empty Directories
+sudo find /home -type d -empty
+✅ Effect: Lists all empty directories (-type d) inside /home.
+
+4. Finding Files Based on Modification Time
+The -mtime option searches for files based on modification time.
+ find /home -mtime 7                # Modified exactly 7 days ago
+ find /var/log -mtime -1            # Modified in the last 24 hours
+ find /etc -mtime +30               # Not modified in 30+ days
+
+5. Find Files Modified 30 Days Ago
+sudo find /home -mtime 30 -print
+(for practice if you have not 30 daya older file then by this command make file touch -d "30 days ago" /home/ec2-user/old_file.txt. then print)
+✅ Effect: Displays files inside /home that were last modified 30 days ago.
+
+6. Find Files Modified 1 Day Ago
+sudo find /home -mtime 1 -print
+✅ Effect: Displays files inside /home that were modified 1 day ago.
+
+7. Delete Files Older Than 30 Days
+sudo find /home -mtime +30 -delete
+✅ Effect: Deletes files inside /home that haven’t been modified in the last 30 days.
+
+Summary of Key Options
+   Option	Meaning	                                Example
+   -name	Search by filename (case-sensitive)	find /home -name "*.txt"
+   -type f	Only files	                        find /tmp -type f -empty
+   -type d	Only directories	                find /var -type d -empty
+   -mtime -1	Modified in last 24 hours	        find /home -mtime -1
+   -mtime +30	Not modified in 30+ days	        find /home -mtime +30 -delete
+
+###################################################
+Working with ZIP Files in Linux
+
+-The zip command in Linux is used to compress files and directories into a .zip archive, while the unzip command is used to extract them.
+###################################################
+
+1️. Creating a ZIP File
+Syntax:
+zip [zip-file-name] [files/directories]
+
+Example: Compressing Multiple Files
+
+# Create empty text files
+touch file1.txt file2.txt file3.txt
+
+# Create a ZIP archive containing all `.txt` files
+zip my_archive.zip *.txt
+✅ Effect: Compresses all .txt files into my_archive.zip.
+
+2️. Extracting a ZIP File
+Syntax:
+unzip [zip-file-name]
+Example: Unzipping a File
+unzip my_archive.zip
+✅ Effect: Extracts my_archive.zip into the current directory.
+
+3️. Additional ZIP Options
+1. Create a ZIP Archive of a Directory
+zip -r my_folder.zip my_folder
+✅ Effect: Compresses my_folder and all its contents recursively.
+
+2. List Contents of a ZIP File(List Contents Without Extracting)
+unzip -l my_archive.zip
+✅ Effect: Displays a list of files inside my_archive.zip.
+
+3. Extract ZIP to a Specific Directory
+unzip my_archive.zip -d /path/to/destination
+✅ Effect: Extracts files to /path/to/destination.
+
+4. Delete Files from a ZIP Archive (Without Extracting)
+zip -d my_archive.zip file2.txt
+✅ Effect: Removes file2.txt from my_archive.zip.
+
+5. Password-Protect a ZIP File
+zip -e secure_data.zip secret_file.txt
+✅ Effect: Compresses secret_file.txt into secure_data.zip with password protection.
+
+4️. Summary
+zip [zip-file.zip] [files] → Compress files into a ZIP archive.
+unzip [zip-file.zip] → Extracts a ZIP file.
+zip -r [zip-file.zip] [directory] → Compresses a directory recursively.
+unzip -l [zip-file.zip] → Lists the contents of a ZIP file.
+
+    **this is for practice of zip operation**
+
+Step 1:
+Create a clean practice directory:
+mkdir ~/zip_practice && cd ~/zip_practice
+
+Step 2: Practice Basic ZIP Commands
+A. Create Sample Files
+touch file1.txt file2.txt file3.txt  # Create 3 empty files
+mkdir my_folder                      # Create a directory
+touch my_folder/{doc1.log,doc2.yml}  # Add files to directory
+
+B. Compress Files
+Compress all .txt files:
+zip my_archive.zip *.txt
+✅ Verify:
+unzip -l my_archive.zip  # Should list file1.txt, file2.txt, file3.txt
+
+C. Compress a Directory
+Recursively compress my_folder:
+zip -r my_folder.zip my_folder
+✅ Verify:
+unzip -l my_folder.zip  # Should show doc1.log, doc2.yml
+
+Step 3: Practice UNZIP Commands
+
+A. Extract to Current Directory
+unzip my_archive.zip  # Extracts files to ~/zip_practice/
+✅ Verify:
+ls file1.txt file2.txt file3.txt  # Files should reappear
+
+B. Extract to Specific Directory
+Create a target directory:
+mkdir ~/extracted_files
+Extract:
+unzip my_folder.zip -d ~/extracted_files/
+✅ Verify:
+ls ~/extracted_files/my_folder/  # Should show doc1.log, doc2.yml
+
+Step 4: Advanced ZIP Operations
+
+A. List ZIP Contents
+unzip -l my_folder.zip  # List files without extracting
+
+B. Delete a File from ZIP
+zip -d my_archive.zip file2.txt  # Remove file2.txt
+✅ Verify:
+unzip -l my_archive.zip  # file2.txt should be missing
+
+C. Password-Protect a ZIP
+Create a secure ZIP:
+zip -e secure.zip file1.txt  # Set password when prompted
+Test extraction:
+unzip secure.zip  # Will prompt for password
+
+Step 5: Cleanup
+cd ~ && rm -rf zip_practice extracted_files  # Delete practice files
+
+Practice Summary Table
+  Command	                 Action	Verification        Step
+  zip my.zip *.txt	         Compress files	            unzip -l my.zip
+  zip -r folder.zip dir/	 Compress directory	    unzip -l folder.zip
+  unzip file.zip	Extract  to current dir	            ls
+  unzip file.zip -d ~/target/	 Extract to specific dir    ls ~/target/
+  zip -d file.zip unwanted.txt	 Delete file from ZIP	    unzip -l file.zip
+  zip -e secure.zip file.txt	 Password-protect ZIP	    unzip secure.zip (prompts)
+
+
+#################################################################################
+Networking Commands: Networking Commands in Linux: Essential Tools for Developers
+#################################################################################
+
+ping : To check network connectivity ping url/ip address
+       -Purpose: Test if a remote host (website/server) is reachable.
+
+wget : Used to download files from the internet wget <url>
+       -Purpose: Fetch files (ZIPs, scripts, etc.) directly to your machine.
+
+curl : Used to send HTTP requests to a server like (curl https://zenquotes.io/api/random)
+       -Purpose: Interact with APIs or fetch web content.
+
+ifconfig or (ip a) : To get the IP address of the machine ifconfig(Get Network Interface Info)
+       -Check your machine’s IP address, MAC, and network stats.
+
+netstat : Check open ports and active connections.
+
+  **How to Practice**
+1️. ping
+
+A. Ping a website:
+
+ping google.com
+✅ Expected Output:
+64 bytes from 172.217.160.142: icmp_seq=1 ttl=117 time=12.3 ms
+Press Ctrl+C to stop.
+
+B. Ping an IP address:
+
+ping 8.8.8.8  # Google's DNS server
+🔹 If it fails:
+Check your internet connection.
+Try ping 127.0.0.1 (your local machine).
+
+2️. wget
+
+Download a sample file:
+wget https://example.com/file.zip
+✅ Verify:
+ls file.zip
+
+Save with a custom name:
+wget -o myfile.zip https://example.com/file.zip
+
+Resume a failed download:
+wget -c https://example.com/large_file.iso
+
+3️. curl
+
+Fetch a random quote (API example):
+curl https://zenquotes.io/api/random
+✅ Expected Output:
+[{"q":"Quote text","a":"Author"}]
+
+Save output to a file:
+curl -o quote.json https://zenquotes.io/api/random
+
+Send POST data (e.g., to a test API):
+curl -X POST -d '{"key":"value"}' https://example.com/api
+
+4️. ifconfig 
+
+List all network interfaces:
+ifconfig
+✅ Look for:
+eth0/wlan0: Ethernet/WiFi IP (e.g., inet 192.168.1.100).
+lo: Loopback (always 127.0.0.1).
+
+Filter for IP only:
+ifconfig | grep "inet "  # Linux
+🔹 Note: On modern systems, 'use ip a' instead of 'ifconfig'.
+
+5️. netstat
+
+netstat -tulnp  # List all listening ports
+🔥 Use Case: Verify if a server (e.g., Tomcat on 8080) is running.
+
+   📌 Practice Summary Table
+
+Command	        Use Case	        Example
+ping <url/IP>	Test connectivity	ping google.com
+wget <url>	Download files	        wget https://example.com/file.zip
+curl <url>	Call APIs/fetch data	curl https://api.github.com
+ifconfig	Get IP/MAC address	ifconfig | grep "inet "
+netstat -tulnp	Check open ports	netstat -tulnp | grep 8080
+##########################################################
+Package Managers in Linux
+##########################################################
+
+Package: A package is a software application or tool.Examples: git, maven, java, python, etc.
+
+Package Managers are used to install, update, and manage software packages on Linux machines.They are specific to the Linux distribution:
+
+Amazon Linux / Red Hat Linux / CentOS: yum
+
+Ubuntu / Debian: apt
+
+Common Commands:
+
+Check if Git client is installed:git --version
+
+Install Git client software: sudo yum install git (For Ubuntu/Debian: sudo apt install git)
+
+Check Git installation path:whereis git
+
+To Unstall git:
+sudo yum remove git -y
+
+To Uninstall Maven:
+sudo yum remove maven -y
+
+      **practice**
+1️. Understand Your Linux Distribution
+
+First, identify your OS to use the correct package manager:
+-cat /etc/os-release  # Check your Linux distribution
+-Amazon Linux / RHEL / CentOS: Use yum (or dnf in newer versions).
+-Ubuntu / Debian: Use apt.
+
+2️. Basic Package Manager Commands
+
+A. Install a Package:
+
+Git Example:
+# For Amazon Linux/RHEL/CentOS:
+sudo yum install git -y
+# For Ubuntu/Debian:
+sudo apt install git -y
+✅ Verify Installation:
+git --version  # Check if Git is installed
+whereis git    # Find Git installation path
+
+B. Remove a Package:
+
+Git Example:
+# For Amazon Linux/RHEL/CentOS:
+sudo yum remove git -y
+# For Ubuntu/Debian:
+sudo apt remove git -y
+✅ Verify Removal:
+git --version  # Should show "command not found"
+
+3️. Common Operations
+
+A. Update Package Lists:
+
+# Amazon Linux/RHEL/CentOS:
+sudo yum update
+# Ubuntu/Debian:
+sudo apt update
+
+B. Upgrade All Packages:
+
+# Amazon Linux/RHEL/CentOS:
+sudo yum upgrade -y
+# Ubuntu/Debian:
+sudo apt upgrade -y
+
+C. Search for a Package:
+
+# Amazon Linux/RHEL/CentOS:
+sudo yum search maven
+# Ubuntu/Debian:
+sudo apt search maven
+
+D. List Installed Packages:
+
+# Amazon Linux/RHEL/CentOS:
+sudo yum list installed
+# Ubuntu/Debian:
+sudo apt list --installed
+
+4️. Practice Examples
+
+A. Install and Verify Maven
+
+# Install:
+sudo yum install maven -y    # Or `sudo apt install maven -y`
+# Verify:
+mvn --version
+whereis maven
+
+B. Remove Maven
+
+sudo yum remove maven -y     # Or `sudo apt remove maven -y`
+
+c. Install Java (OpenJDK)
+
+# Amazon Linux/RHEL/CentOS:
+sudo yum install java-11-openjdk-devel -y
+# Ubuntu/Debian:
+sudo apt install openjdk-11-jdk -y
+
+# Verify:
+java -version
+
+  Key Notes:
+  -y Flag: Automatically confirms prompts ("yes").
+
+  whereis: Shows binary, source, and manual paths.
+
+  Permissions: Always use sudo for installation/removal.
+
+ **Linux vs. Windows: How Software Architecture Works**
+
+ -In Windows, you often manually choose between 32-bit (x86) or 64-bit (x64) versions when downloading software. But in Linux, this process is automated and more streamlined. Here’s why:
+
+ -The package manager detects your OS architecture and downloads the right version.
+
+ -Check Your System’s Architecture:
+   uname -m
+
+ -Example: Installing Java on Linux
+
+# Let the package manager handle it (correct version auto-selected):
+sudo apt install openjdk-11-jdk  # Or `sudo yum install java-11-openjdk`
+
+# Manual download (if needed): 'wget'
+wget https://example.com/jdk-17_linux-x64_bin.tar.gz
+
+  Key Differences: Windows vs. Linux
+  Feature	          Windows	                        Linux
+  Manual Selection	  Yes (user picks 32-bit or 64-bit)	No (auto-detected by package manager)
+  Default OS	          Still ships 32-bit versions	        Almost always 64-bit
+  Software Sources	  Websites (explicit choice)	        Repositories (auto-matched)
+
+Summary
+Linux automates architecture selection (unlike Windows).
+
+Always use package managers (apt, yum) when possible.
+
+For manual installs, pick x86_64 (64-bit) unless you’re on ARM/Raspberry Pi.
+
+Need help checking your system’s compatibility? Run:
+
+  uname -m && lscpu | grep "Architecture"
+###################################################################################
+systemctl Command – or (Service Management with systemctl):
+###################################################################################
+
+- systemctl is Linux Command Used to manage system services (start, stop, restart, enable, etc.)
+- systemctl is the control interface for managing 'systemd' services, which includes starting/stopping services, enabling them at boot, checking their status, and more.
+- The `systemctl` command is used to control and manage services in Linux systems using the `systemd` initialization system.
+
+systemd = systemd is a system and service manager for Linux that:
+
+    -Boots the system (replaces traditional init).
+    -Manages services (starts/stops background processes like nginx, ssh, etc.).
+    -Handles dependencies (ensures services start in the correct order).
+
+Why systemd?
+
+  -Faster boot: Parallelizes service startup.
+  -Better logging: Integrates with journalctl for centralized logs.
+  -Modern features: Socket activation, cgroups, and dependency management.
+
+🔹 How systemd Works
+
+1.At boot:
+
+  -systemd is the first process (PID 1).
+  -Reads configurations from /etc/systemd/system/ and /usr/lib/systemd/system/.
+
+2.Manages services:
+
+  -Starts services defined in .service files (e.g., nginx.service).
+  -Tracks dependencies (e.g., network.target must start before nginx).
+
+✅ Common systemctl Commands: (systemctl status <service>  # e.g., `nginx`, `apache2`, `docker` here we take nginx for practice)
+
+🔹 Start a service:
+sudo systemctl start nginx
+
+🔹 Stop a service:
+sudo systemctl stop nginx
+
+🔹 Restart a service:
+sudo systemctl restart nginx
+
+🔹 Reload a service (reload config without restart):
+sudo systemctl reload nginx
+
+🔹 Check service status:
+sudo systemctl status nginx
+
+🔹 Enable service to start at boot:
+sudo systemctl enable nginx
+
+🔹 Disable auto-start at boot:
+sudo systemctl disable nginx
+
+🔹 Check if service is enabled:
+systemctl is-enabled nginx
+
+🔹 View all active services:
+systemctl list-units --type=service --state=running
+
+🔹 systemctl list-unit-files           # Show all installed services
+
+### practice Example: Managing a Java App with systemctl##
+-------------------------------------------------
+1. Create a service file:  
+   `sudo vi /etc/systemd/system/myapp.service`
+
+2. insert this Sample content:
+```ini
+[Unit]
+Description=My Java App
+After=network.target
+
+[Service]
+User=ec2-user
+ExecStart=/usr/bin/java -jar /home/ec2-user/myapp.jar
+SuccessExitStatus=143
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
+
+3. Reload and start the service:
+
+sudo systemctl daemon-reload
+sudo systemctl start myapp
+sudo systemctl enable myapp
+
+4. Use 'systemctl status myapp' to check if your app is running.
+###################################################################################
+######################################
+Linux Architecture Components
+######################################
+
+The Linux operating system is built on a modular architecture consisting of four main components:
+
+1) Applications / Commands
+
+These are the user-space programs that run on Linux, such as web browsers and linux commands
+
+2) Shell
+
+The shell acts as an interface between users and the system.
+
+It interprets commands and sends them to the kernel for execution.
+
+Examples of Linux shells:
+
+Bash (Bourne Again Shell) - Default shell in most Linux distributions.
+
+Zsh (Z Shell) - Advanced shell with additional features.
+
+Fish - User-friendly, interactive shell.
+
+3) Kernel
+
+The core component of Linux that manages system resources.
+
+Responsibilities include:
+
+Process Management - Allocating CPU time to running programs.
+
+Memory Management - Handling RAM space.
+
+Device Management - Communicating with hardware like hard drives and USB devices.
+
+System Calls - Allowing applications to request services from the operating system.
+
+4) Hardware Components
+
+The physical components of a Linux system, including:
+
+CPU - Executes instructions.
+
+RAM - Stores temporary data for processes.
+
+Storage (HDD/SSD) - Holds files and the operating system.
+
+Network Interfaces - Enables communication between devices.
+
+Peripherals - Includes keyboards, mice, printers, etc.
+
+Each of these components works together to ensure a stable and functional Linux environment.
+
+  **Practice**
+
+1️. Applications / Commands
+
+Purpose: User-facing programs and utilities.
+ -GUI Apps: Firefox, LibreOffice, VSCode.
+ -CLI Commands: ls, grep, curl, git.
+
+How to Practice
+
+List installed applications:
+ls /usr/bin/      # Common command locations
+
+Run a command:
+curl -I https://google.com  # Check HTTP headers
+
+2️. Shell
+
+Purpose: Command interpreter bridging users and the kernel.
+
+Key Shells
+Shell	Description	                        Config File
+Bash	Default shell (most Linux distros)	~/.bashrc
+Zsh	Enhanced features (auto-suggestions)	~/.zshrc
+Fish	User-friendly syntax	                ~/.config/fish
+
+How to Practice
+
+Check your current shell:
+echo $SHELL
+
+Switch shells (e.g., to Zsh):
+sudo apt install zsh -y && chsh -s $(which zsh)
+
+Customize your shell (e.g., add aliases to ~/.bashrc):
+echo 'alias ll="ls -la"' >> ~/.bashrc && source ~/.bashrc
+
+3️. Kernel
+
+Purpose: Core OS component managing hardware/resources.
+
+Key Responsibilities
+Function	Description	                    Command to Explore
+Process Mgmt	Manages running programs	    ps aux, top, htop
+Memory Mgmt	Allocates RAM	                    free -h, vmstat
+Device Mgmt	Handles hardware (drivers)	    lsblk, lspci, lsusb
+System Calls	APIs for apps to interact with OS   strace <command>
+
+How to Practice
+
+Check kernel version:
+uname -r  # Example: 5.15.0-76-generic
+
+List loaded kernel modules:
+lsmod
+
+Monitor processes:
+htop  # Interactive process viewer
+
+4️. Hardware Components
+
+Purpose: Physical devices managed by the kernel.
+
+Key Hardware
+Component	    Role	                Command to Inspect
+CPU	            Executes instructions	lscpu, cat /proc/cpuinfo
+RAM	            Temporary data storage	free -h
+Storage	            Permanent data (HDD/SSD)	df -h, lsblk
+Network	            Connectivity (NIC, WiFi)	ip a, ifconfig
+Peripherals	    Keyboards, mice, printers	lsusb, xinput
+
+How to Practice
+
+Check CPU info:
+lscpu | grep "Model name"
+
+List disk partitions:
+lsblk
+
+Monitor network interfaces:
+ip a show eth0  # Replace 'eth0' with your interface
+
+  🔹 How Components Work Together
+    User runs ls -l in Bash (Shell).
+
+    Bash sends the command to the Kernel via system calls.
+
+    Kernel accesses the filesystem (Hardware) to fetch directory data.
+
+    Kernel returns results to Bash, which displays them to the User.
+
+📌 Summary Cheat Sheet
+Component	Role	                     Key Commands/Tools
+Apps	        User programs	             firefox, ls, nano
+Shell	        Command interpreter	     bash, zsh, ~/.bashrc
+Kernel	        Manages hardware/resources   uname -r, lsmod, htop
+Hardware	Physical devices	     lscpu, free -h, ip a
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%END%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%Remaining Notes will be updated soon%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+📈 What Should Be Added?
+To reach 3+ years level for either role:
+
+🔹 For Java Developer
+Java memory/process monitoring on Linux: jmap, jstack, jstat, strace
+
+Working with Java logs (tail -f, rotating logs, journalctl)
+
+Setting up Java apps as Linux services using systemctl
+
+Troubleshooting OOM, GC logs
+
+🔹 For DevOps Engineer
+Docker (images, containers, Dockerfiles)
+
+Kubernetes basics (pods, deployments, services)
+
+CI/CD pipelines: Jenkins, GitHub Actions (basic setup)
+
+AWS CLI (create EC2, S3 access, IAM basics)
+
+Infrastructure as Code: Terraform basics
+
+Log management using ELK or CloudWatch
+
+Monitoring using Prometheus + Grafana
+
+Scheduling tasks using cron
+
+🏁 Final Summary
+Role	          Experience Covered by Notes	   What's Missing for 3+ Yrs
+Java Developer	  ✅ ~2.5 Years	                   JVM tools, logging, systemctl, GC tuning
+DevOps Engineer	  ⚠️ ~1.5 Years	                    Docker, K8s, AWS, CI/CD, Monitoring, IaC
+---------------------------------------------------------------------------------------------------
+🧠 What to Add to Reach 4+ Years Experience
+👨‍💻 For Java Developer (Backend – 4 Years Level)
+Your current Linux knowledge is solid for 2.5–3 years. Here’s what to master next:
+
+🔹 1. JVM & Application Performance Tuning (PRO level)
+Analyze garbage collection (GC) logs
+
+Heap and thread dump analysis (jmap, jstack)
+
+Profiling tools: VisualVM, jconsole, or JMC
+
+jstat, jcmd, strace, lsof for real-time debugging
+
+✅ Example:
+
+jstat -gc <pid> 1000 5
+jmap -heap <pid>
+jstack <pid>
+🔹 2. Linux Service & Background Execution
+Create systemd services for your Spring Boot apps
+
+Auto-start Java apps on reboot
+
+Run apps in background with nohup, screen, or tmux
+
+✅ Practice:
+
+sudo nano /etc/systemd/system/myapp.service
+sudo systemctl enable myapp
+sudo systemctl start myapp
+🔹 3. Logging & Monitoring
+Use journalctl to inspect service logs
+
+Log rotation via logrotate
+
+Understand ELK stack basics (Elasticsearch, Logstash, Kibana)
+
+🔹 4. Advanced Security Practices
+SSH key management
+
+Fail2Ban setup for brute-force protection
+
+File permission best practices
+
+Auditing tools: auditd, semanage
+
+🔹 5. Advanced Bash & Shell Scripting
+Functions, traps, error handling
+
+Script logging and input validation
+
+Modular shell scripts for deployment
+
+🔹 6. Spring Boot with DevOps Touch
+Dockerize your Spring Boot app
+
+Deploy on cloud (EC2, Elastic Beanstalk)
+
+GitHub Actions pipeline for build/test/deploy
+
+🔹 7. Real-World Troubleshooting & Logs
+Diagnose high CPU, memory leaks
+
+Monitor with htop, iostat, vmstat, dstat
+
+Handle thread leaks, DB connection pool issues
+
+💼 At 4 Years, You Should Be Able To:
+Analyze and tune performance bottlenecks
+
+Write production-grade deployment scripts
+
+Manage Linux servers without hand-holding
+
+Secure and automate Java app deployments
+
+⚙️ For DevOps Engineer (4 Years Level)
+Here’s the high-level DevOps stack you should know beyond your Linux base:
+
+🔹 1. Docker (Master it)
+Dockerfile best practices
+
+Multi-stage builds
+
+Volume, networking, environment variables
+
+Private Docker registries (Harbor, ECR)
+
+🔹 2. Kubernetes (Must-Have for 4 Yrs+)
+Deployments, Services, Ingress
+
+ConfigMaps, Secrets, Helm
+
+Health checks, autoscaling (HPA)
+
+Persistent volumes and storage classes
+
+🔹 3. CI/CD Pipelines
+Jenkinsfile (groovy) scripting
+
+GitHub Actions workflows
+
+GitLab CI/CD
+
+Notifications via Slack/Email
+
+🔹 4. Infrastructure as Code (IaC)
+Terraform (AWS module basics)
+
+Ansible (playbooks, roles, handlers)
+
+CloudFormation (if AWS focused)
+
+🔹 5. Observability Tools
+Monitoring: Prometheus + Grafana
+
+Alerting: Alertmanager, UptimeRobot
+
+Logging: ELK stack, Loki
+
+🔹 6. Cloud DevOps (Deep AWS Skillset)
+EC2, VPC, S3, IAM, RDS, ALB/NLB
+
+Auto Scaling Groups
+
+CloudWatch Logs & Metrics
+
+AWS CLI + Terraform combo
+
+🔹 7. Production Practices
+Blue-Green and Canary deployments
+
+Backup & restore automation
+
+Secrets management (Vault, AWS Secrets Manager)
+
+Security scanning (Snyk, Trivy)
+
+🏁 Final Verdict: What to Add for 4 Years
+Area	                            Java Dev	                  DevOps Engineer
+JVM Debugging & GC Tuning	    ✅ Add	                  ⚠️ Optional
+systemd & Linux Services	    ✅ Add	                  ✅ Add
+Bash Scripting (Advanced)	    ✅ Add	                  ✅ Add
+Docker	                            ⚠️ Optional	                  ✅ Must
+Kubernetes	                    ❌ Not Needed	          ✅ Must
+AWS + IaC (Terraform)	            ⚠️ Add (basic EC2/S3)	  ✅ Must (EC2, VPC, IAM)
+CI/CD Tools (Jenkins/GitHub)	    ✅ Basic (Maven/Gradle)	  ✅ Full Pipelines
+Logging & Monitoring	            ✅ App Logs	                  ✅ System & Cluster Logs
+Security (SSH, Fail2Ban)	    ✅ Add	                  ✅ Add
+
+
+$ ssh -i "C:\Users\navin\Desktop\linux\lin.pem"  ec2-user@ec2-13-201-21-42.ap-south-1.compute.amazonaws.com

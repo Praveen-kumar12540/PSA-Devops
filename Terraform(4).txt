@@ -1,0 +1,1089 @@
+##########
+Terraform:
+##########
+
+🔰 What is Terraform?
+====================
+
+Terraform is an open-source Infrastructure as Code (IaC) tool developed by HashiCorp.
+
+It allows you to define, provision, and manage infrastructure (e.g., AWS EC2, Azure VMs, GCP buckets) using declarative configuration files.
+
+Terraform supports multi-cloud environments, making it ideal for hybrid or cloud-agnostic strategies.
+
+Language used: HCL (HashiCorp Configuration Language) – simple, human-readable, and declarative.
+
+🔧 Setup & Installation:
+========================
+
+- Download Terraform .
+
+    Add Terraform to system PATH:
+
+    Windows: Set environment variable (System Properties > Environment Variables).
+
+    ✅ Verify installation:
+
+    cmd = terraform -v
+
+- Install VS Code (preferred IDE for Terraform).
+  (lightweight editor for Terraform)
+
+  Open project folder:
+
+  copy url and type cmd then type,
+  'code .' it will direct open to vscode
+  Or drag-and-drop folder into VS Code manually.
+
+📌 Key Concepts in Terraform:
+=============================
+
+1. HCL Syntax Overview:
+-----------------------
+
+Terraform code is composed of blocks.
+Terraform uses blocks with key-value pairs inside:
+
+block_type "provider_or_resource_type" "name" {
+  key = "value"
+}
+
+Values can be:
+
+Strings: "value"
+
+Numbers: 123
+
+Booleans: true / false
+
+Lists: ["a", "b"]
+
+Maps: { key = "value" }
+
+like,
+
+my_map = {
+  region      = "us-east-1"   # key = region, value = "us-east-1"
+  environment = "dev"         # key = environment, value = "dev"
+  count       = 5             # key = count, value = 5
+}
+
+2. Types of Blocks:
+-------------------
+
+Block Type	Purpose
+provider	Specifies the cloud provider (e.g., AWS, Azure, GCP).
+resource	Defines actual infrastructure (e.g., EC2, S3).
+variable	Allows input values.
+output	        Displays result values.
+module  	Reusable group of Terraform configurations.
+data    	Reads information from external sources (e.g., existing AMIs).
+locals  	Defines local reusable values within configuration.
+
+3. tags (in resource blocks):
+-----------------------------
+
+Tags are key-value pairs used to label and identify resources in AWS and other cloud providers.
+
+🔹 Why tags are important?
+
+Useful for cost allocation, automation, filtering, searching, and resource grouping.
+
+Common in enterprise environments for billing (e.g., Environment = dev, Project = banking-app).
+
+🔹 Syntax:
+tags = {
+  Name        = "MyEC2Instance"
+  Environment = "Dev"
+  Project     = "MyApp"
+}
+
+4. monitoring:
+--------------
+
+The monitoring attribute (specific to AWS EC2 instances) enables detailed monitoring through CloudWatch.
+
+🔹 Basic vs. Detailed Monitoring:
+
+Type	    Frequency	        Cost
+Basic	    Every 5 mins	Free
+Detailed    Every 1 min	        Charged
+
+Syntax:
+
+monitoring = true
+
+5. attributes:
+--------------
+
+In Terraform, attributes are the individual properties inside a block that define or describe the resource.
+
+🔹 Examples of attributes:
+For aws_instance:
+
+ami
+instance_type
+key_name
+monitoring
+tags
+vpc_security_group_ids
+subnet_id
+
+🔹 Structure:
+
+resource "aws_instance" "example" {
+  ami           = "ami-123"
+  instance_type = "t2.micro"
+  ...
+}
+In this block, ami and instance_type are attributes of the aws_instance resource.
+
+
+
+6. Basic EC2 Resource Example:
+------------------------------
+
+provider "aws" {
+  region = "us-east-1"
+}
+
+resource "aws_instance" "example" {
+  ami           = "ami-0c55b159cbfafe1f0"
+  instance_type = "t2.micro"
+  key_name      = "my-key-pair"
+  monitoring    = true
+
+  tags = {
+    Name        = "web-server"
+    Environment = "Dev"
+  }
+}
+
+Explanation:
+
+provider: Specifies that AWS will be used.
+
+aws_instance: A resource block that defines an EC2 instance.
+
+example: Logical name (used for reference elsewhere).
+
+ami: Amazon Machine Image ID to use (must exist in that region).
+
+instance_type: Specifies the size and capacity of the instance.
+
+key_name: SSH key pair to securely connect.
+
+tags: Metadata like instance name (very useful for cost tracking and filtering).
+
+
+🎯 Interview-Oriented Points from Day 1:
+----------------------------------------
+	                                             
+Q: What is Terraform?
+	                                  
+- Terraform is an open-source IaC tool by HashiCorp to manage infrastructure across multiple cloud providers using HCL.
+
+Q: What language does Terraform use?	
+- HCL (HashiCorp Configuration Language).
+
+Q: What are the core block types?	
+- provider, resource, variable, output, module, data, locals.
+
+Q: What is the difference between resource and provider block?	
+- provider defines the cloud service used, while resource declares the specific infrastructure component to be created.
+
+Q: Can Terraform manage existing infrastructure?	
+- Yes, using the import command and data sources.
+
+Q: How do you tag AWS resources in Terraform?
+- Using the tags block within a resource, where each key-value pair identifies metadata for resource tracking
+
+Q: What does the monitoring = true attribute do in an EC2 Terraform resource?
+- It enables detailed CloudWatch monitoring at 1-minute granularity, useful for performance tracking and alerting.
+
+Terraform Commands:
+-------------------
+
+# terraform init - Downloads the required provider plugins.
+
+# terraform validate - Checks the configuration files for syntax and logical errors.
+
+# terraform fmt - Formats the Terraform configuration files (key value pairs).
+
+# terraform plan - Creates an execution plan to show what changes Terraform will make.
+
+# terraform apply or terraform apply --auto-approve - Applies the planned changes to create/update resources.
+
+# terraform plan -destroy - This shows a preview of resources that will be terminated (like AWS EC2 instances, security groups, etc.).
+
+# terraform destroy - Terraform will show the list of resources to be destroyed, Type yes when prompted to confirm.
+
+# terraform destroy -target aws_instance.linux_server - If you only want to delete the EC2 instance (not all resources in your config)
+
+# cls - to clear the terminal
+ 
+practical eaxample:
+-------------------
+step 1:
+
+- go to vscode and in hcl_example(create main.tf)
+- go to aws->IAM (for acces key for programaticlly connect)->create->next->Attach policies directly->select AdministratorAccess->next->create user
+- click on user->view->create access key->local code->next->create access key->download->done
+- go to chatgpt and ask 'providor block for aws terraform + access key + secret key' 
+  like,
+  
+provider "aws" {
+  region     = "ap-south-1" # this mumbai region 
+  access_key = "Here give access key"  # access key
+  secret_key = "Here give secret key"  #  secret key
+}
+
+- then in vscode terminal chose cmd
+- then 'terraform init'
+- Terraform has been successfully initialized!
+- it created one file 'terraform.lock.hcl' 
+
+step 2:
+
+- go to chatgpt and asked create block for default linux ec2 instance
+ like,
+# Create the EC2 instance
+resource "aws_instance" "vm-1" {
+  ami           = "ami-0b09627181c8d5778" #how to find ami_id (go to ec2 then lauch you can find ami_id- 'ami-0b09627181c8d5778'
+  instance_type = "t2.micro" # Free tier eligible
+  key_name      = "linux" # Replace with your existing EC2 key pair name
+
+  security_groups = ["default"] # use Default security_group
+
+  tags = {
+    Name = "Default-Linux-Server"
+  }
+
+- to check configuration is valid or not type 'terraform validate' if success then move next
+- then format type 'terraform fmt'
+- type 'terraform plan -out=tplan(tplan is file name you can take any file name) it will create a file and save then,
+- type 'terraform apply' (it implement all thease things and create a file in json) then,
+- yes
+- now go to aws and check your one awe instance is created
+- terraform destroy - to terminate instance or delete all things
+
+final script like this don't confuse curly braces
+------------
+provider "aws" {
+  region     = "ap-south-1"                               # this mumbai region 
+  access_key = "Here give access key"                     # access key
+  secret_key = "here give secret key" #  secret key
+}
+
+# Create the EC2 instance
+resource "aws_instance" "vm-1" {
+  ami           = "ami-0b09627181c8d5778"
+  instance_type = "t2.micro" # Free tier eligible
+  key_name      = "linux"    # Replace with your existing EC2 key pair
+
+  security_groups = ["default"] # use Default security_group
+
+  tags = {
+    Name = "Default-Linux-Server"
+  }
+}
+
+NOTE: In interview asking working of terraform and architecture of terraform:
+-----   ----          -----             ------         ------       ------   
+🔸 1. What is the Working of Terraform?
+- Terraform is a declarative Infrastructure as Code (IaC) tool that automates the provisioning of infrastructure across multiple cloud platforms.
+
+🔁 Step-by-Step Execution Flow:
+
+1.Write:
+- Define infrastructure in .tf files using HCL.
+- Example: EC2, S3, VPC, RDS resources.
+
+2.Initialize:
+- Run terraform init
+- Downloads provider plugins (e.g., AWS, Azure).
+
+3.Plan:
+- Run terraform plan
+- Shows what Terraform intends to do (create, update, destroy).
+
+4.Apply:
+- Run terraform apply
+- Executes plan by communicating with provider APIs (like AWS SDK).
+
+5.Maintain:
+- Terraform stores the current state in a state file (terraform.tfstate).
+- This file is compared during each run to understand changes.
+
+6.Destroy:
+- Run terraform destroy to clean up infrastructure.
+
+🔸 2. Terraform Architecture (High-Level):
+
+        ┌──────────────┐
+        │  .tf Files   │   ← Code (written in HCL)
+        └────┬─────────┘
+             ↓
+        ┌──────────────┐
+        │ Terraform CLI│   ← Core tool (init, plan, apply)
+        └────┬─────────┘
+             ↓
+    ┌────────────────────┐
+    │ Terraform Core     │   ← Parses .tf files, compares state, plans/apply
+    └────┬───────────────┘
+         ↓
+┌────────────────────────────┐
+│  Providers (AWS, Azure...) │  ← Talk to cloud APIs (e.g., AWS SDK)
+└────────────────────────────┘
+         ↓
+  ┌───────────────────────┐
+  │ Cloud Infrastructure  │  ← Real-world infra like EC2, RDS, S3, etc.
+  └───────────────────────┘
+
+🔸 3. Key Components:
+
+Component	   Description
+Terraform Core	   Reads configs, manages state, builds dependency graph, executes plans
+Providers	   Act as bridge between Terraform and cloud APIs (e.g., AWS, Azure)
+State File	   .tfstate stores infrastructure’s current state
+Modules	           Reusable sets of .tf configurations
+Backend	           Determines where state is stored (local or remote like S3)
+
+🔸 4. Real-Time Example for Interviews:
+
+Q: "Explain what happens when you run terraform apply?"
+
+A:
+When I run terraform apply, Terraform reads the .tf files and loads the current state from terraform.tfstate. 
+It compares desired state (from code) with the actual infrastructure. Based on this difference, it creates an execution plan,
+asks for my approval, and then makes API calls to the cloud provider to create/update/delete resources. 
+It then updates the .tfstate file to reflect the new state of the infrastructure.
+
+Variables in Terraform:
+=======================
+
+- Variables are placeholders used to make Terraform code dynamic and reusable.
+
+Variables Creation Syntax:
+-------------------------
+
+variable "name" {
+    description = "Describe the variable" (Optional)
+    type = "data type of the variable" (Optional)
+    default  = "variable value"
+}
+
+types of variable:
+------------------
+a) 🟢 Input Variables
+
+Purpose: Provide values to the Terraform configuration before execution.
+
+Use Case: Define infrastructure parameters like AMI ID, instance type, key pair, etc.
+
+	Example : ami, instance_type etc
+
+       variable "ami" {
+       description = "Amazon machine id"
+       default     = "ami-0b09627181c8d5778" # this is copy from main
+       }
+
+
+     variable "instance" {
+     description = "type of instance"
+     default     = "t2.micro"
+     }
+
+Access in Terraform code:
+  ami = var.ami
+  key_name = var.key
+
+b) 🔵 Output Variables
+
+Purpose: Export resource information after apply, such as public IP, private IP, subnet ID.
+
+Use Case: Pass info to other scripts, CI/CD tools, or print for user reference.
+
+		Example -1 :  create EC2 VM then print ec2-vm public ip
+
+		Example -2 :  create S3 bucket then print bucket details
+
+		Example -3 :  create RDS then print DB endpoint
+
+		Example -4 :  create IAM user then print IAM user info
+
+output "ec2_vm_public_ip" {
+  value = aws_instance.linux_vm.public_ip
+}
+
+output "ec2_private_ip" {
+  value = aws_instance.linux_vm.private_ip
+}
+
+output "ec2_subnet_id"{
+    value = aws_instance.linux_vm.subnet_id
+}
+
+output "ec2_complete_info"{
+    value = aws_instance.linux_vm
+}
+
+🔹 Interpolation in Terraform:
+------------------------------
+- Interpolation is the process of accessing variable values using the 'var.' keyword: (go to particular file and fetch the value)
+
+ami = var.ami
+
+✅ Benefit: Change value in one place → it auto-updates everywhere the variable is used.
+
+- advantage is if we update the value tomorrow here (ami = "ami-0b09627181c8d5778") 
+  automatically the value is update here (ami = var.ami # here interpolation)
+  
+
+practical:
+----------
+
+- there is no need to save all script in one file (main.tf)
+- so we created to folder PROD AND DEV and QA
+- then we save our main.tf  in PROD by drag and drop and in PROD we created more file
+ like,
+ 
+ 'main.tf'
+ 'provider.tf'
+ 'input.tf'
+ 'output.tf'
+
+"main.tf"
+
+# Create the EC2 instance
+resource "aws_instance" "vm-1" {
+  ami           = var.ami      # here interpolation
+  instance_type = var.instance # here interpolation
+  key_name      = var.key      # here interpolation
+
+  security_groups = ["default"] # use Default security_group
+
+  tags = {
+    Name = "Default-Linux-Server"
+  }
+}
+
+
+"provider.tf"
+
+provider "aws" {
+  region     = "ap-south-1"                               # this mumbai region 
+  access_key = "Here give access key"                     # access key
+  secret_key = "Here give secret key" #  secret key
+}
+
+
+
+"input.tf"  (this will be treated as a variable file, where all my variable values here)
+
+variable "ami"{
+    description = "Amazon machine id"
+    default = "ami-0b09627181c8d5778" # this is copy from main (default means this value is present in ami, so wnen i access ami this value will be fetched)
+}
+
+
+- now create another variable in input.tf
+
+like,
+# create another variable for t2.micro
+variable "instance"{
+    description = "type of instance"
+    default = "t2.micro"
+}
+
+- now create another variable in input.tf
+
+like,
+# create another variable for key
+variable "key"{
+    description = "key pair for ssh connection"
+    default = "linux"
+}
+
+
+"output.tf"
+
+- create variable like,
+
+output "ec2_vm_public_ip" {
+  value = aws_instance.vm-1.public_ip #here 'vm-1' we took from main (resource "aws_instance" "vm-1")
+}
+
+output "ec2_vm_private_ip" {
+  value = aws_instance.vm-1.private_ip #here 'vm-1' we took from main (resource "aws_instance" "vm-1")
+}
+
+output "ec2_subnet_id" {
+  value = aws_instance.vm-1.subnet_id #here 'vm-1' we took from main (resource "aws_instance" "vm-1")
+}
+
+output "ec2_complete_info" {
+  value = aws_instance.vm-1 #here 'vm-1' we took from main (resource "aws_instance" "vm-1")
+}
+
+- now  just go and click on PROD folder then 'open in integrated terminal' then
+ 'terraform init'
+ 'terraform validate'
+ 'terraform fmt'
+  'terraform plan -out=tplan' 
+  'terraform apply'
+  'terraform destroy'
+
+output: instance is also created and output is 
+
+ec2_complete_info = {
+  "ami" = "ami-0b09627181c8d5778"
+  "arn" = "arn:aws:ec2:ap-south-1:104710836565:instance/i-06f780785802ad4af"
+  "associate_public_ip_address" = true
+
+ec2_subnet_id = "subnet-076ddbf41def7d861"
+ec2_vm_private_ip = "172.31.9.205"
+ec2_vm_public_ip = "3.109.122.23"
+
+
+example: Creating multiple instances in terraform
+--------
+
+locals {
+
+  instances_count = 3
+
+  instances_tags = [
+    {
+      Name = "Dev-Server"
+    },
+    {
+      Name = "QA-Server"
+    },
+    {
+      Name = "UAT-Server"
+    }
+  ]
+}
+
+resource "aws_instance" "test_ec2_vm" {
+  count           = locals.instances_count
+  ami             = var.ami
+  instance_type   = var.instance_type
+  key_name        = var.key_name
+  security_groups = ["default"]
+  tags = locals.instances_tags[count.index]
+}
+
+output "instance_ids" {	
+	value = aws_instance.test_ec2_vm[*].public_ip
+}
+
+🎯 Interview Tips on Day 3 Topics:
+----------------------------------
+	
+1. What is an input variable in Terraform?	
+- A way to pass values into Terraform configurations to make code dynamic.
+
+2. What is an output variable?	
+- Used to export information from Terraform after resource creation.
+
+3. What is interpolation?	
+- Accessing variable values using var.variable_name.
+
+4. Why use separate files like input.tf, output.tf?	
+- For better organization, readability, and reusability in real-world projects.
+
+5. What are some real-time uses of output variables?	
+- Passing IP addresses to CI/CD pipelines, printing DB endpoints, passing values to Ansible.
+
+
+Modules In Terraform: (module means folder)
+-------------------------------------------
+
+- A Terraform module is a container for multiple .tf files that are used together.
+
+A module is just a folder that organizes related Terraform configurations.
+
+The main purpose is to enable code reusability, separation of concerns, and clean project structure.
+
+Modules support DRY (Don't Repeat Yourself) principles.
+
+📦 Module Types:
+----------------
+Module Type	Description
+
+Root Module	The top-level folder where Terraform is executed (e.g., terraform_tcs_example)
+Child Module	A folder inside modules/ (e.g., ec2, s3, rds) containing reusable logic
+
+practical: ( ask chat gpt what the purpose and control of this all module and file )
+----------
+
+Step-1 : Create Project directory
+
+        Ex: terraform_tcs_example(Root module)
+
+Step-2 : Create "modules" directory inside project directory terraform_tcs_example
+
+        Ex: terraform_tcs_example
+                                 - modules
+
+Step-3 : Create "ec2" , "s3" and "rds" directories inside (modules) directory
+
+        Ex :   -terraform_tcs_example
+                                - modules
+                                     - ec2
+                                     - s3
+                                     - rds
+
+Step-4 : Create terraform scripts inside "ec2" directory
+
+            inputs.tf
+            main.tf
+            outputs.tf         
+
+Step-5 : Create terraform scripts inside "s3" directory
+
+            inputs.tf
+            main.tf
+            outputs.tf  
+
+Step-5 : Create terraform scripts inside "rds" directory
+
+            inputs.tf
+            main.tf
+            outputs.tf          
+
+
+Step-6 : create "provider.tf" file in Root module terraform_tcs_example
+
+Step-7 : create "main.tf" file in Root module terraform_tcs_example and invoke child modules from root module 
+
+
+now,
+
+in "providor.tf"  we put
+   ------------
+provider "aws" {
+  region     = "ap-south-1"                               # this mumbai region 
+  access_key = "Here give access key"                     # access key
+  secret_key = "Here give secret key" #  secret key
+}
+
+
+
+in "main.tf" we put ()
+   --------
+module "my_ec2"{
+    source = "./modules/ec2"
+}
+
+module "my_s3" {
+    source = "./modules/s3"
+}
+
+module "my_rds" {
+    source = "./modules/rds"
+}
+
+
+in "ec2"--"main.tf" we put,
+   ---------------
+# Create the EC2 instance
+resource "aws_instance" "vm-1" {
+  ami           = var.ami      # here interpolation
+  instance_type = var.instance # here interpolation
+  key_name      = var.key      # here interpolation
+
+  security_groups = ["default"] # use Default security_group
+
+  tags = {
+    Name = "Default-Linux-Server"
+  }
+}
+
+
+in "ec2"--"input.tf" we put,
+   ---------------
+variable "ami" {
+  description = "Amazon machine id"
+  default     = "ami-0b09627181c8d5778" # this is copy from main
+}
+
+# create another variable for t2.micro
+variable "instance" {
+  description = "type of instance"
+  default     = "t2.micro"
+}
+
+# create another variable for key
+variable "key" {
+  description = "key pair for ssh connection"
+  default     = "linux" # Replace with your existing EC2 key pair
+}
+
+
+in "ec2"--"output.tf" we put,
+   ---------------
+output "ec2_vm_public_ip" {
+  value = aws_instance.vm-1.public_ip #here 'vm-1' we took from main (resource "aws_instance" "vm-1")
+}
+
+output "ec2_vm_private_ip" {
+  value = aws_instance.vm-1.private_ip #here 'vm-1' we took from main (resource "aws_instance" "vm-1")
+}
+
+output "ec2_subnet_id" {
+  value = aws_instance.vm-1.subnet_id #here 'vm-1' we took from main (resource "aws_instance" "vm-1")
+}
+
+output "ec2_complete_info" {
+  value = aws_instance.vm-1 #here 'vm-1' we took from main (resource "aws_instance" "vm-1")
+}
+
+
+in "s3"--"main.tf" we put,
+   ---------------
+resource "aws_s3_bucket" "s3_bucket" {
+  bucket = var.bucket_name
+  acl    = "private"
+}
+
+in "s3"--"input.tf" we put,
+   ---------------
+variable "bucket_name" {
+  description = "Name of the S3 bucket"
+  type        = string
+  default     = "terraform-state-bucket-1410"
+}
+
+
+in "s3"--"output.tf" we put,
+   ---------------
+output "s3_bucket_id" {
+  description = "ID of the created S3 bucket"
+  value       = aws_s3_bucket.s3_bucket.id
+}
+
+
+in "rds"--"main.tf" we put,
+   ---------------
+resource "aws_db_instance" "rds_instance" {
+  identifier              = var.db_identifier
+  allocated_storage       = var.db_storage
+  engine                  = var.db_engine
+  engine_version          = var.db_engine_version
+  instance_class          = var.db_instance_class
+ # name                    = var.db_name
+  username                = var.db_username
+  password                = var.db_password
+  skip_final_snapshot     = true
+  publicly_accessible     = var.publicly_accessible
+  vpc_security_group_ids  = var.vpc_security_group_ids
+
+  tags = {
+    Name = "MyRDSInstance"
+  }
+}
+
+
+in "rds"--"input.tf" we put,
+   ---------------
+variable "db_identifier" {
+  description = "The name of the RDS instance"
+  type        = string
+  default     = "terraform-rds-instance"
+}
+
+variable "db_storage" {
+  description = "The allocated storage in GB"
+  type        = number
+  default     = 20
+}
+
+variable "db_engine" {
+  description = "The database engine"
+  type        = string
+  default     = "mysql"
+}
+
+variable "db_engine_version" {
+  description = "The version of the database engine"
+  type        = string
+  default     = "8.0"
+}
+
+variable "db_instance_class" {
+  description = "The instance type of the RDS instance"
+  type        = string
+  default     = "db.t3.micro"
+}
+
+variable "db_name" {
+  description = "The name of the database to create"
+  type        = string
+  default     = "mydb"
+}
+
+variable "db_username" {
+  description = "Master username"
+  type        = string
+  default     = "admin"
+}
+
+variable "db_password" {
+  description = "Master password"
+  type        = string
+  default     = "password1234"
+  sensitive   = true
+}
+
+variable "publicly_accessible" {
+  description = "Whether the DB should be publicly accessible"
+  type        = bool
+  default     = true
+}
+
+variable "vpc_security_group_ids" {
+  description = "List of VPC security groups to associate"
+  type        = list(string)
+  default     = ["sg-01a273d63d98e2577"] # Replace with your security group ID
+}
+
+
+in "rds"--"output.tf" we put,
+   ---------------
+output "rds_endpoint" {
+  description = "RDS instance endpoint"
+  value       = aws_db_instance.rds_instance.endpoint
+}
+
+output "rds_instance_id" {
+  description = "RDS instance ID"
+  value       = aws_db_instance.rds_instance.id
+}
+
+output "rds_engine" {
+  description = "RDS engine type"
+  value       = aws_db_instance.rds_instance.engine
+}
+
+🎯 Interview Tips:
+------------------
+	
+1. What is a Terraform module?	
+A self-contained folder with .tf files used to encapsulate and reuse infrastructure code.
+
+2. Why use modules?	
+To achieve modularity, reusability, and maintainability across environments like dev/staging/prod.
+
+3. Can you explain your Terraform project structure?	
+I used a root module for orchestration and child modules (like ec2, s3, rds) under modules/ for separation of concern.
+
+4. How do you pass values to modules?	
+Via input variables declared inside inputs.tf and interpolated inside the module’s main.tf.
+
+
+Project Environments:
+---------------------
+
+# Dev - Used for development purpose (t2.micro)
+# QA or Testing or SIT - Used for Testing purpose (t2.micro)
+# UAT - Used for acceptance testing (t2.medium)
+# Staging or Pilot or Pre Prod - Environment used for pre production testing (t2.large)
+# Prod - Live environment for application (t2.xlarge)
+
+Note: 
+-----
+Non-PROD Env are DEV, SIT, UAT and PILOT
+
+PROD Env  - Production Server
+-----------------------------
+
+- In order to reuse terraform script for multiple enviroment creation we create multiple variables.tfvars files         
+
+inputs-dev.tfvars → Development (DEV)
+inputs-sit.tfvars → System Integration Testing (SIT)
+inputs-uat.tfvars → User Acceptance Testing (UAT)
+inputs-pilot.tfvars → Pilot environment
+inputs-prod.tfvars → Production (PROD)
+
+To supply these vaaribale values from required file we will use the commands as mentioned below
+
+# For DEV env
+$ terraform apply --var-file=inputs-dev.tf
+
+# For PROD env
+$ terraform apply --var-file=inputs-prod.tf
+
+# For PILOT env
+$ terraform apply --var-file=inputs-pilot.tf
+
+# For UAT env
+$ terraform apply --var-file=inputs-uat.tf
+
+# For SIT env
+$ terraform apply --var-file=inputs-sit.tf
+
+
+workspace in terraform?:
+------------------------
+🔹 Why Workspaces?
+
+- Used to logically separate environments (Dev, QA, UAT, Prod) using the same code.
+
+- Each workspace maintains its own .tfstate file.
+
+In Terraform, workspaces allow you to manage multiple environments (like dev, staging, and prod) using the same Terraform configuration but different state files.
+When we use Terraform Workspaces, Terraform maintains a separate state file for each workspace (environment). This allows executing the same script for multiple 
+environments without modifying the code.
+
+Note: 
+**terraform apply** creates resources and writes their details to terraform.tfstate
+keeps details of actual resources created in the cloud and helps us to avoid duplicate resources creation
+
+.tf file is read automatically
+
+.tfvars we should read this file manually
+
+Workspace commands:
+-------------------
+
+$ terraform workspace show       # Show the current workspace
+
+$ terraform workspace new dev    # Create a new workspace for 'dev'
+$ terraform workspace new qa     # Create a new workspace for 'qa'
+$ terraform workspace new uat    # Create a new workspace for 'uat'
+$ terraform workspace new prod   # Create a new workspace for 'prod'
+
+$ terraform workspace list       # List all available workspaces
+
+$ terraform workspace select dev # Switch to 'dev' workspace
+
+✅ .tfvars files + Workspaces = Full multi-environment management
+
+practical on Workspace + .tfvars Real-Time Example:
+---------------------------------------------------
+
+step-1:
+- create a folder terraform_workspace_example
+- in this create three .tfvars file and two .tf file
+  input-dev.tfvars
+  input-prod.tfvars
+  input-qa.tfvars
+  main.tf
+  porvider.tf
+- then sende by 'code .' command
+
+step-2:
+then put scripe
+
+input-dev.tfvars
+----------------
+instance_type = "t2.micro"
+
+input-prod.tfvars
+-----------------
+instance_type = "t2.large"
+
+input-qa.tfvars
+---------------
+instance_type = "t2.micro"
+
+main.tf
+-------
+variable "instance_type" {
+  description = "instance type"
+}
+
+resource "aws_instance" "vm_1" {
+  ami             = "ami-05c179eced2eb9b5b"
+  instance_type   = var.instance_type
+  key_name        = "linux.pem" # this is your file name where key-pair .pem file is saved
+  security_groups = ["default"]
+}
+
+porvider.tf
+-----------
+provider "aws" {
+  region     = "ap-south-1" # Change this to your desired AWS region
+  access_key = ""
+  secret_key = ""
+}
+
+then open terminal and,
+
+'terraform workspace show'
+'terraform workspace list'
+'terraform workspace new qa'
+'terraform workspace new dev'
+'terraform workspace new prod'
+'terraform workspace select dev'
+'terraform workspace show'
+
+'terraform init'
+'terraform validate'
+'terraform workspace show'
+
+terraform apply --var-file=input-dev.tfvars
+
+-- now go to aws see new aws service is created and in dev file there is a seperate .tfstate file is created
+
+- now switch the workspace
+- 'terraform workspace select dev'
+- 'terraform apply --var-file=input-qa.tfvars'
+-- now go to see in aws and in 'qa' file there is a seperate .tfstate file is created
+- 'terraform destroy' (it only destroy 'qa' because current woeking file is 'qa' )
+
+- now destroy 'dev'
+- 'terraform workspace select dev'
+- 'terraform destroy'(now it destroy 'dev')
+
+Terraform taint and untaint:
+----------------------------
+
+1. What is terraform taint? (Deprecated)
+The terraform taint command was used to mark a resource for forced recreation in the next terraform apply
+
+terraform taint aws_instance.example
+terraform apply
+
+2. Replacing terraform taint (New Approach)
+
+For single resource
+terraform apply -replace="aws_instance.example"
+
+For multiple resource
+terraform apply -replace="aws_instance.example" -replace="aws_s3_bucket.example"
+
+3. What is terraform untaint? (Deprecated)
+The terraform untaint command was used to remove the taint from a resource, preventing its recreation.
+
+terraform untaint aws_instance.example
+
+This removed the taint from aws_instance.example.
+The resource would not be recreated in the next terraform apply.
+
+4. To manually destroy a resource and recreate it:
+
+terraform destroy -target="aws_instance.example"
+terraform apply
+
+🧠 Interview Tips on Environments & Workspace
+---------------------------------------------
+
+1. Why use .tfvars files?	
+- To pass different input values (like instance types) for different environments.
+
+2. What is a workspace in Terraform?
+- It's an isolated working directory with its own state file, useful for managing multiple environments with same config.
+
+3. Difference between terraform.tfvars and var-file?
+- terraform.tfvars is read automatically, others need --var-file=... manually.
+
+4. How do you recreate a resource in the latest Terraform version?	
+- Use terraform apply -replace="resource_name".
+
+4. What is the use of terraform workspace select?	
+- To switch the active environment (e.g., dev, qa) before apply or destroy.
+

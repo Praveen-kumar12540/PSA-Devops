@@ -1,0 +1,582 @@
+What is Ansible?:
+#################
+
+- Ansible is an open-source IT automation tool written in Python, developed by Red Hat.
+
+- It allows you to automate:
+
+   ✅ Configuration management
+
+   ✅ Application deployment
+
+   ✅ Provisioning of infrastructure
+
+   ✅ Orchestration (e.g., multi-tier rollouts)
+  
+   ✅ Continuous Delivery tasks
+
+- Uses YAML for writing instructions (called Playbooks).
+
+- Follows Configuration as Code (CaC) model (better to use this full form over CAAC).
+
+- copy file from one machine to another machine
+
+🔧 Why Ansible is Popular?:
+---------------------------
+
+- Agentless: No need to install any agent on target machines (uses SSH).
+
+- Declarative & Simple: Describes the desired state, not the steps.
+
+- Idempotent: Running the same playbook multiple times yields the same result.
+
+- Large community, Red Hat support, wide adoption in enterprises.
+
+
+🔍 Comparison with Other Tools:
+-------------------------------
+
+Tool	   Language Used	Agent Required	         Ease of Use	     Current Status
+
+Puppet	   DSL (Ruby-based)	Yes	                 Medium	             Outdated
+Chef	   Ruby	                Yes	                 Complex	     Outdated
+Ansible	   YAML         	No	                 Easy	             Active/Popular
+
+
+🏗️ Basic Ansible Architecture (with enhancements):
+##################################################
+
+a. Control Node:
+----------------
+ 
+- The machine where Ansible is installed and commands are run.
+- The central machine from which Ansible is executed (usually an admin machine or CI/CD runner).
+- Requires Python and Ansible to be installed.
+
+b. Managed Nodes (Target nodes):
+--------------------------------
+
+- The target machines that Ansible configures.
+- The servers you want to automate.
+- Must have SSH access and Python installed.
+- No agent installation required.
+
+c. Inventory file:
+------------------
+
+- A file listing target machines, grouped by categories.
+- Lists all the managed nodes.
+- Format: .ini or .yaml or dynamic inventory via cloud plugin (AWS, Azure, etc.)
+- Can define groups like [webservers], [dbservers]
+
+d. Playbooks: 
+-------------
+
+- YAML/yml files containing automation instructions.
+- Written in YAML format.
+- Contains one or more plays, and each play has tasks.
+
+Example:
+
+- hosts: webservers
+  tasks:
+    - name: Install NGINX
+      apt:
+        name: nginx
+        state: present
+
+🔥 Bonus Interview Tips:
+------------------------
+
+Q: Why is Ansible considered "agentless"?
+
+A: It uses SSH to connect and manage nodes, unlike Puppet or Chef, which require agents.
+
+Q: What makes Ansible idempotent?
+
+A: Its modules ensure that changes are only made if required. Repeated runs do not alter the system if it’s already in the desired state.
+
+Q: What are modules in Ansible?
+
+A: Reusable scripts used to perform tasks (e.g., copy, file, apt, yum, service). Core part of Ansible execution.
+
+
+How to Configure Ansible?:
+##########################
+
+Step-1: Create 3 instance s of t2.micro Amazon Linux VMs in AWS. 
+-------
+
+a. 1 for - Control Node – where Ansible will be installed.
+b. 2 for - Node 1 and Node 2 – managed machines. (you can save as Managed nodes 1 and managed node 2 also for better experiene)
+
+save name as control node , node 1, node 2
+Allow port 22 (SSH) in the security group.
+Note: Connect to all 3 VMs using MobaXterm
+
+- first copy control node ip address and go to session(in mobaXterm) and ssh and past and click on specify user name(and must give name like ec2-user) 
+  then go to advance setting and tick on private key and paste your key-pir .pem file then for understanding click on file and rename as a control node
+
+- then do again same thing with tow instance
+_____________________________________________________________________________________________________________________________________________________________
+Step-2: Do the following setup in all 3 machines
+-------
+
+a) a) Create Ansible user: 
+
+	sudo useradd ansible
+	sudo passwd ansible
+
+b) Configure user in sudoers file
+
+	sudo visudo
+	ansible ALL=(ALL) NOPASSWD: ALL (paste this command in down side where you see this line "root  ALL=(ALL)   ALL") then,
+        press ctrl+x+y enter
+        
+c) Update sshd config file, Enable password SSH login
+
+	sudo vi /etc/ssh/sshd_config   ,enter then, 
+        then press,
+ Press 'i' to enter INSERT mode (now you can type/edit)
+-> change PasswordAuthentication "no->yes" and  PermitEmptyPasswords "no->yes"
+  Esc (Exit insert mode) → :wq (Save & quit)
+
+d) Restart the server
+	sudo service sshd restart
+
+-- then again do same thing with two instance 
+_____________________________________________________________________________________________
+
+Step-3: Install Ansible in Control Node
+-------
+
+a) Switch to Ansible user
+	sudo su ansible
+	cd ~
+b) Install Python because ansible is developed using python & to run ansible we require python software
+  	sudo yum install python3 -y
+
+c) cross Check python is installed?
+	python3 --version
+
+d) Install PIP (package manager) for downloading softwares and intalling it
+	sudo yum -y install python3-pip
+
+e) Install Ansible using Python PIP
+	pip3 install ansible --user
+
+f) Verify ansible version
+	ansible --version
+
+g) Create ansible folder under /etc
+	sudo mkdir /etc/ansible 
+_______________________________________________________________________________________________________________________
+Step-4: Generate SSH Key In your (Control Node) and Copy that SSH key into node 1(managed node) and node 2(inventry file)
+-------
+
+a) Switch to ansible user
+	sudo su ansible
+
+b) Generate ssh key using below command
+	ssh-keygen
+     then enter,enter,enter,done
+
+c) Copy it to Nodes 1 as ansible user
+	ssh-copy-id ansible@<Node 1-Private-IP-address>
+       paste private id from node 1 like,
+'ssh-copy-id ansible@172.31.0.15' then copy this and paste
+ 
+d) Copy it to Nodes 2 as ansible user
+	ssh-copy-id ansible@<Node 1-Private-IP-address>
+       past private id from node 2 like,
+'ssh-copy-id ansible@172.31.3.8' then copy this and paste
+
+Note: Repeat above command by updating HOST IP for all the managed Servers.
+___________________________________________________________________________________________________
+Step-5: Update Host Inventory in Ansible Server to add managed node servers details (in control node)
+-------
+
+	sudo vi /etc/ansible/hosts then, go to insert mode then,
+
+        past this, 
+
+	[webservers] 
+	172.31.14.121  -- this is your node 1 private ip address
+	[dbservers]
+	172.31.5.18    -- this is your node 2 private ip address
+
+then esc :wq enter
+____________________________________________________________________________________________________
+
+Step-6: (in control node)
+-------
+
+Test Connectivity
+ansible all -m ping
+
+Output,
+
+[WARNING]: Platform linux on host 172.31.5.18 is using the discovered Python interpreter at
+/usr/bin/python3.9, but future installation of another Python interpreter could change the
+meaning of that path. See https://docs.ansible.com/ansible-
+core/2.15/reference_appendices/interpreter_discovery.html for more information.
+172.31.5.18 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python3.9"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+[WARNING]: Platform linux on host 172.31.14.121 is using the discovered Python interpreter at
+/usr/bin/python3.9, but future installation of another Python interpreter could change the
+meaning of that path. See https://docs.ansible.com/ansible-
+core/2.15/reference_appendices/interpreter_discovery.html for more information.
+172.31.14.121 | SUCCESS => {
+    "ansible_facts": {
+        "discovered_interpreter_python": "/usr/bin/python3.9"
+    },
+    "changed": false,
+    "ping": "pong"
+}
+
+🧠 Interview Questions Covered:
+-------------------------------
+
+1. How do you configure passwordless SSH in Ansible?
+
+Use ssh-keygen on control node to generate a key.
+Use ssh-copy-id ansible@<node-IP> to send key to managed nodes.
+This allows Ansible to connect via SSH without asking for a password.
+
+2. Difference between static and dynamic inventory?
+
+Feature	              Static Inventory	                                                Dynamic Inventory
+
+Definition	      A manually written file (INI/YAML) listing hosts and groups.	Automatically generated list from external source (e.g., AWS, Azure, GCP).
+File Type	      /etc/ansible/hosts or custom .ini, .yml file	                Python/JSON scripts or dynamic inventory plugins
+Use Case	      Small, fixed environments	                                        Cloud, containerized, auto-scaling environments
+Example	              [webservers]\n192.168.1.10	                                AWS EC2 plugin fetching host data via API
+
+In Interviews, explain that:
+
+Static is fine for small labs or static servers.
+
+Dynamic is preferred in cloud-based, large-scale or frequently changing infrastructures.
+
+3. Where is Ansible installed and how is the inventory file managed?
+
+Ansible is installed only on the Control Node using pip or OS package managers.
+Managed nodes do not require any Ansible installation (they only need SSH and Python).
+Inventory file is at /etc/ansible/hosts or can be passed with -i option.
+
+4. How to verify connection between control and managed nodes?
+
+Run: this command,
+        'ansible all -m ping'
+If you see "ping": "pong", the connection is successful.
+
+🎯 Purpose of Each Practical Step: (you can delete after you understand)
+----------------------------------
+
+✅ Step 1: EC2 Setup with Control & Managed Nodes
+Purpose: Simulates a real-world infrastructure.
+You mimic how in real environments (on-prem or cloud), one central machine (control node) automates multiple target machines (managed nodes).
+Key learning: Ansible works over SSH, not agents.
+
+✅ Step 2: User & SSH Setup
+Purpose:
+The ansible user is created to follow least privilege principles (you don’t run Ansible as root).
+Configuring sudo with NOPASSWD ensures Ansible can run elevated tasks without manual password prompts.
+SSH changes allow remote connections and automation.
+
+✅ Step 3: Installing Ansible
+Purpose:
+You install Ansible only on the control node (this shows agentless behavior).
+Understanding PIP and Python here is important as Ansible is written in Python.
+
+✅ Step 4: SSH Key-based Authentication
+Purpose:
+Secure, passwordless communication between control and managed nodes.
+Prevents SSH password prompts, which would block automation.
+This is essential in enterprise automation pipelines (CI/CD, cron jobs).
+
+✅ Step 5: Inventory File
+Purpose:
+The inventory tells Ansible which machines to target.
+Grouping (like [webservers], [dbservers]) mirrors real-world use cases where different roles exist.
+You can target groups or specific nodes during playbook execution.
+
+✅ Step 6: Connectivity Test
+Purpose:
+Validates that Ansible can communicate with all managed nodes.
+Ensures SSH and inventory setup is successful.
+The ping module is the first check before doing real automation (like installing software, copying files, managing services).
+
+📌 In Short — Real-World Relevance:
+This whole practical:
+
+Prepares you for writing playbooks and roles in the next steps.
+
+Teaches you how Ansible can manage dozens or hundreds of servers from one node.
+
+Mirrors what’s done in production DevOps workflows, including CI/CD, configuration drift correction, cloud instance setup, and auto-scaling group initialization.
+
+
+############################################################################################################################
+Ansible ad-hoc commands allow us to run one-time commands on remote machines without writing a playbook. These commands use
+modules to perform tasks like checking connectivity, executing shell commands, installing packages, and managing services.
+############################################################################################################################
+
+Basic Syntax:
+-------------
+ansible [all/group-name/host] -m <module> -a "<arguments>"
+__________________________________________________________
+
+all → Runs the command on all configured hosts.
+
+group-name → Runs the command on a specific group of hosts.
+
+private-ip → Targets a specific host by its IP.
+
+-m → Specifies the Ansible module to use.
+
+-a → Passes arguments to the module.
+
+_____________________________________________________________________
+1. Test Connectivity (ping module)
+ansible all -m ping
+✅ Effect: Pings all hosts in the inventory to verify connectivity.
+
+ansible webservers -m ping
+✅ Effect: Pings only the webservers group.
+
+uptime
+✅ From what time server is running in control node.
+
+_____________________________________________________________________
+
+2. Run Shell Commands (shell module)
+
+ansible all -m shell -a "date"
+✅ Effect: Runs the date command on all remote machines.
+
+ansible dbservers -m shell -a "df -h"
+✅ Effect: Checks disk space on all dbservers.
+____________________________________________________________________
+3. Install Packages (yum / apt modules)
+For RHEL/CentOS (Using yum)
+
+ansible all -m yum -a "name=git state=present" -b
+✅ Effect: Installs git on all managed hosts.
+
+ansible webservers -m yum -a "name=httpd state=latest" -b
+✅ Effect: Installs or updates Apache (httpd) on all webservers.
+
+For Ubuntu/Debian (Using apt)
+ansible all -m apt -a "name=nginx state=latest update_cache=yes"
+✅ Effect: Installs or updates nginx and refreshes package cache.
+____________________________________________________________________
+4. Start/Stop Services (service module)
+ansible webservers -m service -a "name=httpd state=started"
+✅ Effect: Starts Apache (httpd) on webservers.
+
+ansible dbservers -m service -a "name=mysql state=stopped"
+✅ Effect: Stops MySQL on dbservers.
+_________________________________________________________________________________________
+5. Copy Files to Remote Hosts (copy module)
+
+ansible all -m copy -a "src=/home/user/local.conf dest=/etc/config.conf mode=0644"
+✅ Effect: Copies local.conf to /etc/config.conf on all managed hosts.
+
+practical:
+----------
+- first do same thing which you done in previous practical (like make 3 instance ) then,
+- run all command one by one you will understand 
+__________________________________________________________________________________________
+
+##################
+Ansible Playbooks:
+##################
+
+Ansible playbooks are written in YAML/yml format.
+
+A playbook consists of one or more tasks that define actions to be performed.
+
+Playbooks specify what tasks to execute and where to execute them.
+
+The playbook is executed on the Ansible control node, which manages remote managed nodes.
+
+Note: To write Ansible playbooks effectively, you should first learn YAML.
+
+
+YAML (YML):
+-----------
+YAML stands for "YAML Ain't Markup Language".
+
+It is a human-readable data format that is also easily parsed by machines.
+
+YAML files use the extensions .yml or .yaml.
+
+YAML is commonly used for configuration files, data serialization, and automation tools.
+
+🔗 Official Website: yaml.org
+=============================
+
+Sample yml file:
+----------------
+
+- indentation is very important
+- spacing are very important
+
+name: satish
+age: 23
+courses:
+     - java
+     - testing
+     - python
+
+2nd Example of yml
+------------------
+---
+employee:
+   id: 100
+   name: satish
+   department: It
+   address:
+    city: bengaluru
+    state: karnataka
+    country: india
+   skills:
+       - java
+       - microservices
+       - aws
+...
+Website To validate YML syntax : https://www.yamllint.com/
+==========================================================
+
+
+How to create playbook:
+#######################
+
+Structure of an Ansible Playbook - A playbook in Ansible consists of three main sections:
+
+a. Host Section
+
+b. Variable Section
+
+c. Task Section
+
+1. Host Section: Defines the target machines on which the tasks will be executed.
+
+2. Variable Section
+-> Declares variables that can be used throughout the playbook.
+-> Helps in avoiding hardcoding values.
+
+3. Task Section - Defines the operations to be performed using Ansible.
+
+Example to run playbook:  $ ansible-playbook webserver-setup.yml
+
+
+Playbook to ping managed nodes(practical):
+------------------------------------------
+
+- first create file like 'vi instruction.yml' or 'sudo vi instruction.yml' 
+- then go to insert mode and paste this example
+example 1:
+----------
+---
+- hosts: all
+  tasks:
+  - name: ping all managed nodes
+    ping:
+...
+
+- then after run this command, 
+like,
+ansible-playbook instruction.yml  (here instruction.yml is my file name)
+
+- then run all command you see what happned 
+
+# It will check the syntax of a playbook
+$ ansible-playbook <playbook-yml-file> --syntax-check
+
+# It will display which hosts would be effected by a playbook before run
+$ ansible-playbook <playbook-yml-file> --list-hosts
+
+# Run the playbook Using below command
+$ ansible-playbook <playbook-yml-file>
+
+# It execute one-step-at-a-time, confirm each task before running with (N)o/(y)es/(c)ontinue
+$ ansible-playbook <playbook-yml-file> --step
+
+# Run the playbook in verbose mode
+$ ansible-playbook <playbook-yml-file> -vvv
+
+Example 2: (again do same thing)
+---------- 
+---
+- hosts: all
+  tasks:
+  - name: create a file
+    file: 
+     path: /home/ansible/t1.txt
+     state: touch
+...
+
+Example 3:(again do same thing)
+----------
+---
+- hosts: all
+  tasks: 
+  - name: copy content to file
+    copy: content="Hello world\n" dest="/home/ansible/t1.txt"
+...
+
+Example 4:(again do same thing)
+----------
+---
+- hosts: webservers
+  become: true #use it if you need sudo priviliges
+  tasks:
+  - name: install httpd package
+    yum:
+     name: httpd
+     state: latest
+  - name: copy index.html file
+    copy:
+     src: index.html
+     dest: /var/www/html/index.html
+  - name: start httpd service
+    service: 
+     name: httpd
+     state: started
+...
+
+
+🧠 Interview Summary from Day 3
+-------------------------------
+What are ad-hoc commands in Ansible?
+→ One-time commands without playbooks, e.g., ansible all -m ping.
+
+Why are playbooks used instead of ad-hoc commands?
+→ For reusable, repeatable, and organized automation.
+
+How is YAML used in Ansible?
+→ Playbooks are written in YAML; it’s indentation-sensitive and human-readable.
+
+What does the -b flag do in ad-hoc commands?
+→ Runs tasks with sudo privileges (become).
+
+How do you copy a file in Ansible?
+→ Use copy module in either ad-hoc or playbook:
+
+
+
+********************* This is incomplete sylabus sir will take next more class*********************************************************************
+
+
+
+
+
+
+
